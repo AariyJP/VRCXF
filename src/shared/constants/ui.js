@@ -34,6 +34,13 @@ const navDefinitions = [
               }
           ]),
     {
+        key: 'explore-instances',
+        icon: 'ri-planet-line',
+        tooltip: 'nav_tooltip.explore_instances',
+        labelKey: 'nav_tooltip.explore_instances',
+        routeName: 'explore-instances'
+    },
+    {
         key: 'search',
         icon: 'ri-search-line',
         tooltip: 'nav_tooltip.search',

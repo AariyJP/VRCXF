@@ -24,6 +24,7 @@
                     <template #members>
                         <GroupModerationMembersTab
                             :loading="isGroupMembersLoading"
+                            :load-all-active="isLoadingAllGroupMembers"
                             :table-data="tables.members"
                             :group-ref="groupMemberModeration.groupRef"
                             :member-sort-order="memberSortOrder"
@@ -34,12 +35,14 @@
                             :page-sizes="pageSizes"
                             :column-context="membersColumnContext"
                             :handle-page-change="(val) => (tables.members.pageIndex = Math.max(0, val - 1))"
-                            @refresh="loadAllGroupMembers"
+                            @refresh="loadAllGroupMembers()"
+                            @stop="stopLoadAllGroupMembers"
                             @update:member-search="memberSearch = $event"
                             @search="groupMembersSearch"
                             @sort-change="setGroupMemberSortOrder"
                             @filter-change="setGroupMemberFilter"
-                            @select-all="selectAll" />
+                            @select-all="selectAll"
+                            @show-history="handleShowHistory" />
                     </template>
 
                     <template #bans>
@@ -53,7 +56,8 @@
                             @refresh="getAllGroupBans(groupMemberModeration.id)"
                             @select-all="selectAll"
                             @export="isGroupBansExportDialogVisible = true"
-                            @import="isGroupBansImportDialogVisible = true" />
+                            @import="isGroupBansImportDialogVisible = true"
+                            @show-history="handleShowHistory" />
                     </template>
 
                     <template #invites>
@@ -73,19 +77,19 @@
                             @accept-invite-request="handleAcceptInviteRequest"
                             @reject-invite-request="handleRejectInviteRequest"
                             @block-join-request="handleBlockJoinRequest"
-                            @delete-blocked-request="handleDeleteBlockedRequest" />
+                            @delete-blocked-request="handleDeleteBlockedRequest"
+                            @show-history="handleShowHistory" />
                     </template>
 
                     <template #logs>
                         <GroupModerationLogsTab
-                            ref="logsTabRef"
                             :loading="isGroupMembersLoading"
                             :table-data="tables.logs"
                             :audit-log-types="groupMemberModeration.auditLogTypes"
                             :page-sizes="pageSizes"
                             :column-context="logsColumnContext"
                             :handle-page-change="(val) => (tables.logs.pageIndex = Math.max(0, val - 1))"
-                            @refresh="handleLogsRefresh"
+                            @refresh="getAllGroupLogs(groupMemberModeration.id)"
                             @export="isGroupLogsExportDialogVisible = true" />
                     </template>
                 </TabsUnderline>
@@ -148,11 +152,12 @@
     import { useUserDisplay } from '../../../composables/useUserDisplay';
     import { groupDialogFilterOptions, groupDialogSortingOptions } from '../../../shared/constants';
     import { groupRequest } from '../../../api';
-    import { resolveRoleNames } from './groupModerationUtils';
+    import { AUDIT_LOG_MAX_DAYS, resolveRoleNames } from './groupModerationUtils';
     import { useGroupBatchOperations } from './useGroupBatchOperations';
     import { useGroupModerationData } from './useGroupModerationData';
     import { useGroupModerationSelection } from './useGroupModerationSelection';
 
+    import dayjs from 'dayjs';
     import GroupMemberModerationBanExportDialog from './GroupMemberModerationBanExportDialog.vue';
     import GroupMemberModerationBanImportDialog from './GroupMemberModerationBanImportDialog.vue';
     import GroupMemberModerationExportDialog from './GroupMemberModerationExportDialog.vue';
@@ -241,10 +246,12 @@
     // ── Data fetching ────────────────────────────────────────────
     const {
         isGroupMembersLoading,
+        isLoadingAllGroupMembers,
         memberFilter,
         memberSortOrder,
         memberSearch,
         loadAllGroupMembers,
+        stopLoadAllGroupMembers,
         setGroupMemberSortOrder,
         setGroupMemberFilter,
         groupMembersSearch,
@@ -308,7 +315,6 @@
     const isGroupLogsExportDialogVisible = ref(false);
     const isGroupBansExportDialogVisible = ref(false);
     const isGroupBansImportDialogVisible = ref(false);
-    const logsTabRef = ref(null);
 
     // ── Event handlers ───────────────────────────────────────────
     function handleBan() {
@@ -318,7 +324,7 @@
         groupMembersUnban({ onComplete: () => getAllGroupBans(groupMemberModeration.value.id) });
     }
     function handleKick() {
-        groupMembersKick({ onComplete: () => loadAllGroupMembers() });
+        groupMembersKick({ onComplete: () => loadAllGroupMembers({ restart: true }) });
     }
     function handleSaveNote() {
         groupMembersSaveNote(note.value);
@@ -358,9 +364,18 @@
         await selectGroupMemberUserId(selectUserId.value);
         selectUserId.value = '';
     }
-    function handleLogsRefresh() {
-        const eventTypes = logsTabRef.value?.selectedAuditLogTypes ?? [];
-        getAllGroupLogs(groupMemberModeration.value.id, eventTypes);
+
+    /**
+     * @param {string} userId
+     * @param {string} displayName
+     */
+    function handleShowHistory(userId, displayName) {
+        groupMemberModeration.value.activeTab = 'logs';
+        tables.logs.targetIds = [userId];
+        tables.logs.targetDisplayName = displayName;
+        tables.logs.startDate = dayjs().subtract(AUDIT_LOG_MAX_DAYS, 'day').startOf('day').toISOString();
+        tables.logs.endDate = dayjs().endOf('day').toISOString();
+        getAllGroupLogs(groupMemberModeration.value.id);
     }
 
     function tabClick(newTab) {
@@ -375,6 +390,19 @@
                 if (groupMemberModeration.value.openWithUserId) {
                     addGroupMemberToSelection(groupMemberModeration.value.openWithUserId);
                 }
+            }
+        },
+        { immediate: true }
+    );
+
+    // The coordinator switches to invites when groupRef arrives, so load then rather than on open.
+    watch(
+        () => groupMemberModeration.value.groupRef,
+        () => {
+            const D = groupMemberModeration.value;
+            if (D.loadInvitesOnOpen && D.activeTab === 'invites') {
+                D.loadInvitesOnOpen = false;
+                getAllGroupInvitesAndJoinRequests(D.id);
             }
         },
         { immediate: true }

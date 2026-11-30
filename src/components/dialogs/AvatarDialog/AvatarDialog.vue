@@ -637,7 +637,6 @@
                 </TabsUnderline>
             </div>
             <template v-if="avatarDialog.visible">
-                <SetAvatarTagsDialog v-model:setAvatarTagsDialog="setAvatarTagsDialog" />
                 <SetAvatarStylesDialog v-model:setAvatarStylesDialog="setAvatarStylesDialog" />
                 <input
                     id="AvatarImageUploadButton"
@@ -697,6 +696,7 @@
     import { storeToRefs } from 'pinia';
     import { toast } from 'vue-sonner';
     import { useI18n } from 'vue-i18n';
+    import { useRouter } from 'vue-router';
 
     import {
         useAuthStore,
@@ -705,6 +705,7 @@
         useGalleryStore,
         useGameStore,
         useModalStore,
+        useToolsStore,
         useUiStore,
         useUserStore
     } from '../../../stores';
@@ -747,7 +748,6 @@
     import { showUserDialog } from '../../../coordinators/userCoordinator';
 
     import SetAvatarStylesDialog from './SetAvatarStylesDialog.vue';
-    import SetAvatarTagsDialog from './SetAvatarTagsDialog.vue';
     import { AppDebug } from '@/services/appConfig';
 
     const { sortUserDialogAvatars, getAllProductPurchases } = useUserStore();
@@ -763,6 +763,8 @@
     const authStore = useAuthStore();
     const modalStore = useModalStore();
     const uiStore = useUiStore();
+    const toolsStore = useToolsStore();
+    const router = useRouter();
 
     const { t } = useI18n();
 
@@ -837,19 +839,6 @@
             imageError.value = false;
         }
     );
-    const setAvatarTagsDialog = ref({
-        visible: false,
-        loading: false,
-        ownAvatars: [],
-        selectedAvatarIds: [],
-        selectedTags: [],
-        selectedTagsCsv: '',
-        contentHorror: false,
-        contentGore: false,
-        contentViolence: false,
-        contentAdult: false,
-        contentSex: false
-    });
     const setAvatarStylesDialog = ref({
         visible: false,
         loading: false,
@@ -950,7 +939,6 @@
     }
 
     function handleDialogOpen() {
-        setAvatarTagsDialog.value.visible = false;
         avatarDialog.value.timeSpent = 0;
         memo.value = '';
         treeData.value = {};
@@ -1026,51 +1014,9 @@
      * @param avatarId
      */
     function showSetAvatarTagsDialog(avatarId) {
-        const D = setAvatarTagsDialog.value;
-        D.selectedAvatarIds = [avatarId];
-        D.visible = true;
-        D.loading = true;
-        D.ownAvatars = [];
-        D.selectedTags = [];
-        D.selectedTagsCsv = '';
-        D.contentHorror = false;
-        D.contentGore = false;
-        D.contentViolence = false;
-        D.contentAdult = false;
-        D.contentSex = false;
-        const oldTags = avatarDialog.value.ref.tags;
-        oldTags.forEach((tag) => {
-            switch (tag) {
-                case 'content_horror':
-                    D.contentHorror = true;
-                    break;
-                case 'content_gore':
-                    D.contentGore = true;
-                    break;
-                case 'content_violence':
-                    D.contentViolence = true;
-                    break;
-                case 'content_adult':
-                    D.contentAdult = true;
-                    break;
-                case 'content_sex':
-                    D.contentSex = true;
-                    break;
-                default:
-                    if (tag.startsWith('content_')) {
-                        D.selectedTags.push(tag.substring(8));
-                    }
-                    break;
-            }
-        });
-        for (const ref of cachedAvatars.values()) {
-            if (ref.authorId === currentUser.value.id) {
-                D.ownAvatars.push(ref);
-            }
-        }
-        nextTick(() => {
-            D.loading = false;
-        });
+        uiStore.closeMainDialog();
+        router.push({ name: 'tools' });
+        toolsStore.openSetAvatarTagsDialog(avatarId);
     }
 
     function showSetAvatarStylesDialog() {

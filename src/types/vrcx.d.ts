@@ -1,10 +1,9 @@
 import type {
     CurrentUser,
     Favorite,
+    GetInfoPushContent,
     Group,
     Instance,
-    InstanceCategory,
-    InstanceVibe,
     Notification,
     UpdateInstanceRequest,
     User,
@@ -103,11 +102,6 @@ export interface InstanceCount {
     instances: number;
 }
 
-export interface InstanceOptions {
-    categories: Json<InstanceCategory>[];
-    vibes: Json<InstanceVibe>[];
-}
-
 export interface VrcxUpdateInstanceRequest {
     location: string;
     calendarEntryId?: UpdateInstanceRequest['calendarEntryId'];
@@ -125,6 +119,19 @@ export type VrcxNotification = Json<Notification> & {
 export interface VrcxFavorite extends Json<Favorite> {
     $groupKey: string;
 }
+
+export type InfoPushTags = string | string[];
+
+export interface InfoPushQuery {
+    require?: InfoPushTags;
+    include?: InfoPushTags;
+    discover?: boolean;
+}
+
+export type InfoPushContentQuery = GetInfoPushContent['path'] &
+    GetInfoPushContent['query'] & {
+        languageCode?: string;
+    };
 
 export interface RequestOptions {
     method?: 'GET' | 'POST' | 'PUT' | 'DELETE';

@@ -42,6 +42,7 @@ declare global {
             getClipboardText: () => Promise<string>;
             getNoUpdater: () => Promise<boolean>;
             setTrayIconNotification: (notify: boolean) => Promise<void>;
+            flashWindow: () => Promise<void>;
             setThemeSource: (source: 'system' | 'light' | 'dark') => Promise<void>;
             onSystemThemeChanged: (Function: (event: any, isDark: boolean) => void) => () => void;
             openFileDialog: (filters?: { name: string; extensions: string[] }[]) => Promise<string>;
@@ -196,9 +197,11 @@ declare global {
         CheckMicrosoftStoreUpdate(): Promise<boolean>;
         InstallMicrosoftStoreUpdate(): Promise<boolean>;
         VrcClosedGracefully(): Promise<boolean>;
+        GetVRChatLaunchArguments(): Promise<string>;
         GetColourBulk(userIds: string[]): Promise<Record<string, number>>;
         SetAppLauncherSettings(enabled: boolean, killOnExit: boolean, runProcessOnce: boolean): Promise<void>;
-        GetFileBase64(path: string): Promise<string | null>;
+        GetScreenshotBase64(path: string): Promise<string | null>;
+        GetAudioBase64(path: string): Promise<string | null>;
         TryOpenInstanceInVrc(launchUrl: string): Promise<boolean>;
 
         // Image Upload (Cef Only)

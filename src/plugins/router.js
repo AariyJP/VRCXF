@@ -5,6 +5,7 @@ import { watchState } from '../services/watchState';
 import FavoritesAvatar from './../views/Favorites/FavoritesAvatar.vue';
 import FavoritesFriend from './../views/Favorites/FavoritesFriend.vue';
 import FavoritesWorld from './../views/Favorites/FavoritesWorld.vue';
+import ExploreInstances from './../views/ExploreInstances/ExploreInstances.vue';
 import Feed from './../views/Feed/Feed.vue';
 import FriendList from './../views/FriendList/FriendList.vue';
 import FriendLog from './../views/FriendLog/FriendLog.vue';
@@ -96,6 +97,11 @@ const routes = [
                           component: PlayerList
                       }
                   ]),
+            {
+                path: 'explore-instances',
+                name: 'explore-instances',
+                component: ExploreInstances
+            },
             { path: 'search', name: 'search', component: Search },
             {
                 path: 'dashboard/:id',

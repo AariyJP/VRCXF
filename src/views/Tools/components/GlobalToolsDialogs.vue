@@ -2,6 +2,7 @@
     <GroupCalendarDialog :visible="groupCalendar" @close="closeDialog('groupCalendar')" />
     <BlockedGroupsDialog :isBlockedGroupsDialogVisible="blockedGroups" @close="closeDialog('blockedGroups')" />
     <GroupInvitesDialog :isGroupInvitesDialogVisible="groupInvites" @close="closeDialog('groupInvites')" />
+    <GroupModerationDialog :visible="groupModeration" @close="closeDialog('groupModeration')" />
     <NoteExportDialog :isNoteExportDialogVisible="noteExport" @close="closeDialog('noteExport')" />
     <ExportDiscordNamesDialog v-model:discordNamesDialogVisible="exportDiscordNames" :friends="friends" />
     <ExportFriendsListDialog v-model:isExportFriendsListDialogVisible="exportFriendsList" :friends="friends" />
@@ -18,6 +19,9 @@
         @close="closeDialog('moderationReports')" />
     <PurchaseHistoryDialog :isPurchaseHistoryDialogVisible="purchaseHistory" @close="closeDialog('purchaseHistory')" />
     <InfoPushDialog :isInfoPushDialogVisible="infoPush" @close="closeDialog('infoPush')" />
+    <SetAvatarTagsDialog
+        :setAvatarTagsDialog="{ visible: setAvatarTags, avatarId: setAvatarTagsAvatarId }"
+        @update:setAvatarTagsDialog="closeSetAvatarTagsDialog" />
 </template>
 
 <script setup>
@@ -35,10 +39,12 @@
     import ExportFriendsListDialog from '../dialogs/ExportFriendsListDialog.vue';
     import GroupCalendarDialog from '../dialogs/GroupCalendarDialog.vue';
     import GroupInvitesDialog from '../dialogs/GroupInvitesDialog.vue';
+    import GroupModerationDialog from '../dialogs/GroupModerationDialog.vue';
     import InfoPushDialog from '../dialogs/InfoPushDialog.vue';
     import ModerationReportsDialog from '../dialogs/ModerationReportsDialog.vue';
     import PurchaseHistoryDialog from '../dialogs/PurchaseHistoryDialog.vue';
     import NoteExportDialog from '../dialogs/NoteExportDialog.vue';
+    import SetAvatarTagsDialog from '../../../components/dialogs/AvatarDialog/SetAvatarTagsDialog.vue';
 
     const { friends } = storeToRefs(useFriendStore());
     const toolsStore = useToolsStore();
@@ -51,11 +57,14 @@
         exportFriendsList,
         groupCalendar,
         groupInvites,
+        groupModeration,
         infoPush,
         moderationReports,
         purchaseHistory,
-        noteExport
+        noteExport,
+        setAvatarTags,
+        setAvatarTagsAvatarId
     } = storeToRefs(toolsStore);
 
-    const { closeDialog } = toolsStore;
+    const { closeDialog, closeSetAvatarTagsDialog } = toolsStore;
 </script>
