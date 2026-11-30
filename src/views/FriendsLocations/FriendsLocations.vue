@@ -115,26 +115,25 @@
                     <div class="friend-view__virtual-row" :class="`friend-view__virtual-row--${row.type}`">
                         <template v-if="row.type === 'header'">
                             <header class="friend-view__instance-header">
-                                <span
-                                    class="text-md text-foreground w-full min-w-0 cursor-pointer truncate"
-                                    @click="showWorldDialog(getRowInstanceId(row))"
-                                    >{{ getRowWorldName(row) }}</span
-                                >
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <LocationWorld
-                                        v-if="getRowLocationObject(row)"
-                                        class="text-sm w-fit max-w-full overflow-hidden border-muted-foreground/30"
-                                        :locationobject="getRowLocationObject(row)"
-                                        :currentuserid="userStore.currentUser.id" />
-                                    <InstanceActionBar
-                                        :key="getRowInstance(row)?.$fetchedAt"
-                                        class="text-sm border-muted-foreground/30"
-                                        :show-buttons="false"
-                                        :location="getRowInstanceId(row)"
-                                        :instance="getRowInstance(row)"
-                                        :friendcount="getRowCount(row)"
-                                        :currentlocation="lastLocation.location" />
-                                </div>
+                                <template v-if="getRowLocationObject(row)">
+                                    <InstanceCategory :location="getRowInstanceId(row)" />
+                                    <InstanceName
+                                        class="text-sm"
+                                        :location-object="getRowLocationObject(row)"
+                                        :display-name="getRowInstance(row)?.displayName"
+                                        :current-user-id="userStore.currentUser.id" />
+                                </template>
+                                <InstanceInfo
+                                    :key="getRowInstance(row)?.$fetchedAt"
+                                    class="ml-auto shrink-0 flex-row-reverse text-sm"
+                                    :location="getRowInstanceId(row)"
+                                    :instance="getRowInstance(row)"
+                                    :friendcount="getRowCount(row)" />
+                                <InstanceActionBar
+                                    class="shrink-0"
+                                    :location="getRowInstanceId(row)"
+                                    :shortname="getRowLocationObject(row)?.shortName"
+                                    :instance="getRowInstance(row)" />
                             </header>
                         </template>
 
@@ -199,10 +198,8 @@
         useFriendStore,
         useInstanceStore,
         useLocationStore,
-        useUserStore,
-        useWorldStore
+        useUserStore
     } from '../../stores';
-    import { showWorldDialog } from '../../coordinators/worldCoordinator';
     import { refreshInstancePlayerCount } from '../../coordinators/instanceCoordinator';
     import { Slider } from '../../components/ui/slider';
     import { Switch } from '../../components/ui/switch';
@@ -210,7 +207,9 @@
     import { debounce, getFriendsSortFunction, parseLocation } from '../../shared/utils';
 
     import InstanceActionBar from '@/components/InstanceActionBar.vue';
-    import LocationWorld from '@/components/LocationWorld.vue';
+    import InstanceCategory from '@/components/InstanceCategory.vue';
+    import InstanceInfo from '@/components/InstanceInfo.vue';
+    import InstanceName from '@/components/InstanceName.vue';
     import FriendLocationCard from './components/FriendsLocationsCard.vue';
     import configRepository from '../../services/config.js';
     import { watchState } from '../../services/watchState';
@@ -240,8 +239,6 @@
 
     const locationStore = useLocationStore();
     const { lastLocation } = storeToRefs(locationStore);
-
-    const { cachedWorlds } = useWorldStore();
 
     const userStore = useUserStore();
 
@@ -967,17 +964,6 @@
         }
         return instanceStore.cachedInstances.get(row.instanceId) || null;
     };
-    const getRowWorldName = (row) => {
-        const worldName = getRowInstance(row)?.world?.name;
-        if (worldName) {
-            return worldName;
-        }
-        const locationObject = getRowLocationObject(row);
-        if (!locationObject?.worldId) {
-            return '';
-        }
-        return cachedWorlds.get(locationObject.worldId)?.name || locationObject.worldId;
-    };
 
     watch([searchTerm, activeSegment], () => {
         scheduleGridUpdate();
@@ -1194,9 +1180,8 @@
 
     .friend-view__instance-header {
         display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
+        align-items: center;
+        gap: 8px;
         width: 100%;
         min-width: 0;
         max-width: 100%;
