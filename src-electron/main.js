@@ -297,6 +297,12 @@ ipcMain.handle('window:focusSelf', (ipcEvent) => {
     targetWindow.focus();
 });
 
+ipcMain.handle('app:flashWindow', () => {
+    if (mainWindow && !mainWindow.isDestroyed() && !mainWindow.isFocused()) {
+        mainWindow.flashFrame(true);
+    }
+});
+
 function sendSystemTheme() {
     if (mainWindow && !mainWindow.isDestroyed() && nativeTheme.themeSource === 'system') {
         mainWindow.webContents.send('systemThemeChanged', nativeTheme.shouldUseDarkColors);
@@ -452,6 +458,7 @@ function createWindow() {
     });
 
     mainWindow.on('focus', () => {
+        mainWindow.flashFrame(false);
         mainWindow.webContents.send('onBrowserFocus');
     });
 

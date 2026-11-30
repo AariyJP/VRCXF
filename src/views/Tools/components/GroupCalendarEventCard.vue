@@ -3,17 +3,22 @@
         <PopoverTrigger as-child>
             <Card
                 class="event-card x-hover-card p-0 gap-0 hover:bg-accent hover:shadow-sm"
-                :class="cardClass"
+                :class="[cardClass, `mode-${mode}`]"
                 @mouseenter="openEventPopover"
                 @mouseleave="scheduleCloseEventPopover">
                 <img
-                    v-if="!bannerError"
+                    v-if="bannerUrl && !bannerError"
                     :src="bannerUrl"
                     @click="showFullscreenImageDialog(bannerUrl)"
                     @error="bannerError = true"
                     class="banner" />
-                <div v-else class="banner flex items-center justify-center bg-muted">
-                    <Image class="size-6 text-muted-foreground" />
+                <div v-else class="banner flex min-h-16 items-center justify-center bg-muted">
+                    <img
+                        v-if="event.ownerIconUrl"
+                        :src="event.ownerIconUrl"
+                        loading="lazy"
+                        class="size-14 rounded-lg object-cover opacity-80" />
+                    <Image v-else class="size-6 text-muted-foreground" />
                 </div>
                 <div class="event-content">
                     <div class="event-title">
@@ -248,11 +253,11 @@
         border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     }
 
-    .timeline-view .event-card .banner {
+    .event-card.mode-timeline .banner {
         height: 125px;
     }
 
-    .grid-view .event-card .banner {
+    .event-card.mode-grid .banner {
         height: 100px;
     }
 
@@ -280,11 +285,11 @@
         font-size: 12px;
     }
 
-    .timeline-view .event-card .event-content {
+    .event-card.mode-timeline .event-content {
         padding: 4px 12px 12px 12px;
     }
 
-    .grid-view .event-card .event-content {
+    .event-card.mode-grid .event-content {
         padding: 8px 12px 12px 12px;
     }
 
@@ -293,7 +298,7 @@
         flex-direction: column;
     }
 
-    .grid-view .event-card .event-title {
+    .event-card.mode-grid .event-title {
         margin-bottom: 8px;
     }
 
@@ -301,7 +306,7 @@
         cursor: pointer;
     }
 
-    .grid-view .event-card .event-group-name {
+    .event-card.mode-grid .event-group-name {
         display: none;
     }
 
@@ -312,7 +317,7 @@
         cursor: pointer;
     }
 
-    .timeline-view .event-card .event-title-content {
+    .event-card.mode-timeline .event-title-content {
         margin-bottom: 2px;
     }
 
@@ -322,11 +327,11 @@
         align-items: center;
     }
 
-    .timeline-view .event-card .event-info > :first-child {
+    .event-card.mode-timeline .event-info > :first-child {
         font-size: 14px;
     }
 
-    .grid-view .event-card .event-info {
+    .event-card.mode-grid .event-info {
         font-size: 11px;
     }
 

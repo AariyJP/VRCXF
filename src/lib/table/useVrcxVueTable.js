@@ -24,6 +24,8 @@ import {
 } from '@tanstack/vue-table';
 import { computed, ref, unref, watch } from 'vue';
 
+import configRepository from '../../services/config';
+
 const baseFeatures = {
     rowSortingFeature,
     rowPaginationFeature,
@@ -267,69 +269,76 @@ export function useVrcxVueTable(options) {
 
     const storageKey = persistKey ? `vrcx:table:${persistKey}` : null;
 
-    function readPersisted() {
+    let persistQueue = Promise.resolve();
+
+    /**
+     * @param {(cur: object) => object} update
+     */
+    function updatePersisted(update) {
         if (!storageKey) {
-            return null;
+            return;
         }
-        return safeJsonParse(localStorage.getItem(storageKey));
+        persistQueue = persistQueue
+            .then(async () => {
+                const cur = await configRepository.getObject(storageKey, {});
+                await configRepository.setObject(storageKey, { ...update(cur), updatedAt: Date.now() });
+            })
+            .catch((err) => console.error(err));
     }
 
     /**
      * @param patch
      */
     function writePersisted(patch) {
-        if (!storageKey) {
-            return;
-        }
-        const cur = safeJsonParse(localStorage.getItem(storageKey)) ?? {};
-        const next = { ...cur, ...patch, updatedAt: Date.now() };
-        localStorage.setItem(storageKey, JSON.stringify(next));
+        updatePersisted((cur) => ({ ...cur, ...patch }));
     }
 
     /**
      * @param keys
      */
     function removePersisted(keys) {
-        if (!storageKey) {
+        updatePersisted((cur) => {
+            for (const key of keys) {
+                delete cur[key];
+            }
+            return cur;
+        });
+    }
+
+    const sorting = ref(initialSorting ?? []);
+    const columnOrderLocked = ref(false);
+
+    async function loadPersisted() {
+        const persisted = await configRepository.getObject(storageKey);
+        if (!persisted) {
             return;
         }
-        const cur = safeJsonParse(localStorage.getItem(storageKey)) ?? {};
-        for (const key of keys) {
-            delete cur[key];
+
+        if (persistSorting && Array.isArray(persisted.sorting)) {
+            sorting.value = persisted.sorting;
         }
-        cur.updatedAt = Date.now();
-        localStorage.setItem(storageKey, JSON.stringify(cur));
+
+        if (persistColumnSizing && persisted.columnSizing) {
+            columnSizing.value = persisted.columnSizing;
+        }
+
+        if (persistColumnOrder && Array.isArray(persisted.columnOrder)) {
+            columnOrder.value = persisted.columnOrder;
+        }
+
+        if (persistColumnVisibility && persisted.columnVisibility) {
+            columnVisibility.value = persisted.columnVisibility;
+        }
+
+        if (persistPageSize && typeof persisted.pageSize === 'number' && persisted.pageSize > 0) {
+            pagination.value = {
+                ...pagination.value,
+                pageSize: persisted.pageSize
+            };
+        }
+
+        columnOrderLocked.value = persisted.columnOrderLocked === true;
     }
-
-    const persisted = readPersisted();
-
-    let resolvedSorting = initialSorting ?? [];
-    if (persisted && persistSorting && Array.isArray(persisted.sorting)) {
-        resolvedSorting = persisted.sorting;
-    }
-    const sorting = ref(resolvedSorting);
-
-    if (persisted && persistColumnSizing && persisted.columnSizing) {
-        columnSizing.value = persisted.columnSizing;
-    }
-
-    if (persisted && persistColumnOrder && Array.isArray(persisted.columnOrder)) {
-        columnOrder.value = persisted.columnOrder;
-    }
-
-    if (persisted && persistColumnVisibility && persisted.columnVisibility) {
-        columnVisibility.value = persisted.columnVisibility;
-    }
-
-    if (persisted && persistPageSize && typeof persisted.pageSize === 'number' && persisted.pageSize > 0) {
-        pagination.value = {
-            ...pagination.value,
-            pageSize: persisted.pageSize
-        };
-    }
-
-    // Column order lock — persisted per-table
-    const columnOrderLocked = ref(persisted?.columnOrderLocked === true);
 
     const state = {};
     const handlers = {};
@@ -501,6 +510,7 @@ export function useVrcxVueTable(options) {
         watch(columnOrderLocked, (val) => {
             writePersisted({ columnOrderLocked: val });
         });
+        loadPersisted();
     }
 
     function resetAll() {
@@ -517,7 +527,22 @@ export function useVrcxVueTable(options) {
         }
         columnVisibility.value = defaultHiddenVisibility;
 
-        removePersisted(['columnSizing', 'columnOrder', 'columnVisibility']);
+        sorting.value = initialSorting ?? [];
+        pagination.value = {
+            ...pagination.value,
+            pageIndex: 0,
+            pageSize: initialPagination?.pageSize ?? 50
+        };
+        columnOrderLocked.value = false;
+
+        removePersisted([
+            'columnSizing',
+            'columnOrder',
+            'columnVisibility',
+            'sorting',
+            'pageSize',
+            'columnOrderLocked'
+        ]);
     }
 
     return {

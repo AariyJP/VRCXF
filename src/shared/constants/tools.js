@@ -187,6 +187,16 @@ const toolDefinitions = [
         action: { type: 'dialog', dialogKey: 'group-invites' }
     },
     {
+        key: 'group-moderation',
+        category: 'group',
+        iconKey: 'shield',
+        navIcon: 'ri-shield-user-line',
+        titleKey: 'view.tools.group.group_moderation',
+        descriptionKey: 'view.tools.group.group_moderation_description',
+        navEligible: true,
+        action: { type: 'dialog', dialogKey: 'group-moderation' }
+    },
+    {
         key: 'discord-names',
         category: 'user',
         iconKey: 'users',
@@ -265,6 +275,16 @@ const toolDefinitions = [
         descriptionKey: 'view.tools.other.moderation_reports_description',
         navEligible: true,
         action: { type: 'dialog', dialogKey: 'moderation-reports' }
+    },
+    {
+        key: 'set-avatar-tags',
+        category: 'other',
+        iconKey: 'tags',
+        navIcon: 'ri-price-tag-3-line',
+        titleKey: 'view.tools.other.set_avatar_tags',
+        descriptionKey: 'view.tools.other.set_avatar_tags_description',
+        navEligible: true,
+        action: { type: 'dialog', dialogKey: 'set-avatar-tags' }
     },
     {
         key: 'info-push',
