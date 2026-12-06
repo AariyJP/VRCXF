@@ -4,8 +4,6 @@ import { toast } from 'vue-sonner';
 import { debounce, mergeGroupMemberSearchResults } from '../../../shared/utils';
 import { queryRequest } from '../../../api';
 
-import * as workerTimers from 'worker-timers';
-
 /**
  * Composable for group moderation data fetching, member management,
  * searching, sorting and filtering.
@@ -177,7 +175,7 @@ export function useGroupModerationData(deps) {
                 isGroupMembersLoading.value = true;
                 await new Promise((resolve) => {
                     skipLoadAllDelay = resolve;
-                    workerTimers.setTimeout(resolve, 1000);
+                    setTimeout(resolve, 1000);
                 });
                 isGroupMembersLoading.value = false;
                 if (runId !== loadAllRunId) {
@@ -303,7 +301,7 @@ export function useGroupModerationData(deps) {
             }
             isGroupMembersLoading.value = true;
             await new Promise((resolve) => {
-                workerTimers.setTimeout(resolve, 1000);
+                setTimeout(resolve, 1000);
             });
             isGroupMembersLoading.value = false;
             if (
@@ -506,7 +504,7 @@ export function useGroupModerationData(deps) {
         // Kept in the store: a remounted dialog or the coordinator's clear must invalidate an old load.
         const requestId = ++tables.logs.requestId;
         const loadId = ++logsLoadId;
-        const { eventTypes, startDate, endDate, targetIds } = tables.logs;
+        const { eventTypes, startDate, endDate, targetIds, actorIds } = tables.logs;
         tables.logs.data = [];
         const params = { groupId, n: 100, offset: 0 };
         if (eventTypes.length) {
@@ -520,6 +518,9 @@ export function useGroupModerationData(deps) {
         }
         if (targetIds.length) {
             params.targetIds = targetIds;
+        }
+        if (actorIds.length) {
+            params.actorIds = actorIds;
         }
         const count = 50; // 5000 max
         isGroupMembersLoading.value = true;

@@ -21,8 +21,6 @@ import { useVrStore } from './vr';
 import { useVrcxStore } from './vrcx';
 import { watchState } from '../services/watchState';
 
-import * as workerTimers from 'worker-timers';
-
 export const useUpdateLoopStore = defineStore('UpdateLoop', () => {
     const authStore = useAuthStore();
     const userStore = useUserStore();
@@ -155,7 +153,7 @@ export const useUpdateLoopStore = defineStore('UpdateLoop', () => {
             friendStore.setIsRefreshFriendsLoading(false);
             console.error(err);
         }
-        workerTimers.setTimeout(() => updateLoop(), 1000);
+        setTimeout(() => updateLoop(), 1000);
     }
 
     /**

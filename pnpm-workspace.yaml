@@ -7,3 +7,5 @@ allowBuilds:
   sharp: true
   vue-demi: true
   workerd: true
+minimumReleaseAgeExclude:
+  - vrchat@2.26.1-nightly.27

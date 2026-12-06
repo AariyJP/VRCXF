@@ -60,6 +60,11 @@ function feedFiltersOptions() {
             options: getOptions(['Off', 'VIP', 'Friends'])
         },
         {
+            key: 'Bio',
+            name: 'Bio Change',
+            options: getOptions(['Off', 'VIP', 'Friends'])
+        },
+        {
             key: 'invite',
             name: 'Invite',
             options: getOptions(['Off', 'VIP', 'Friends'])
@@ -260,6 +265,7 @@ const sharedFeedFiltersDefaults = {
         Offline: 'VIP',
         GPS: 'Off',
         Status: 'Off',
+        Bio: 'Off',
         invite: 'Friends',
         requestInvite: 'Friends',
         inviteResponse: 'Friends',
@@ -304,6 +310,7 @@ const sharedFeedFiltersDefaults = {
         Offline: 'Friends',
         GPS: 'Friends',
         Status: 'Friends',
+        Bio: 'Off',
         invite: 'Friends',
         requestInvite: 'Friends',
         inviteResponse: 'Friends',
@@ -347,6 +354,7 @@ const sharedFeedFiltersDefaults = {
         Offline: 'Off',
         GPS: 'Off',
         Status: 'Off',
+        Bio: 'Off',
         invite: 'Off',
         requestInvite: 'Off',
         inviteResponse: 'Off',
