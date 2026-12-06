@@ -91,6 +91,18 @@
                                                 </div>
                                             </div>
                                             <TooltipWrapper
+                                                v-if="currentUser.homeLocation"
+                                                side="bottom"
+                                                :content="t('dialog.user.info.home_location')">
+                                                <Button
+                                                    class="rounded-full flex-none ml-1"
+                                                    variant="outline"
+                                                    size="icon-sm"
+                                                    @click.stop="launchHomeWorld">
+                                                    <House />
+                                                </Button>
+                                            </TooltipWrapper>
+                                            <TooltipWrapper
                                                 side="bottom"
                                                 :content="t('dialog.user.actions.edit_status')">
                                                 <Button
@@ -241,7 +253,7 @@
 
 <script setup>
     import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue';
-    import { ChevronDown, Clock, User } from 'lucide-vue-next';
+    import { ChevronDown, Clock, House, User } from 'lucide-vue-next';
     import { storeToRefs } from 'pinia';
     import { toast } from 'vue-sonner';
     import { useI18n } from 'vue-i18n';
@@ -267,6 +279,7 @@
         useFavoriteStore,
         useFriendStore,
         useGameStore,
+        useInstanceStore,
         useLaunchStore,
         useLocationStore,
         useUserStore
@@ -759,6 +772,17 @@
             .then(() => {
                 toast.success('Status updated');
             });
+    }
+
+    async function launchHomeWorld() {
+        const homeLocation = currentUser.value.homeLocation;
+        const args = await useInstanceStore().createNewInstance(parseLocation(homeLocation).worldId || homeLocation);
+        const location = args?.json?.location;
+        if (!location) {
+            toast.error(t('message.instance.create_failed'));
+            return;
+        }
+        launchStore.showLaunchDialog(location, args.json.shortName || args.json.secureName);
     }
 
     function openEditProfileFromSidebar() {
