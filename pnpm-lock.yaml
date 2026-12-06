@@ -21,6 +21,9 @@ importers:
       '@dnd-kit/abstract':
         specifier: ^0.5.0
         version: 0.5.0
+      '@dnd-kit/dom':
+        specifier: ^0.5.3
+        version: 0.5.3
       '@dnd-kit/vue':
         specifier: ^0.5.3
         version: 0.5.3(vue@3.5.46(typescript@6.0.3))
@@ -90,6 +93,9 @@ importers:
       '@vueuse/core':
         specifier: ^15.0.0
         version: 15.0.0(vue@3.5.46(typescript@6.0.3))
+      browserslist:
+        specifier: ^4.28.6
+        version: 4.28.6
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
