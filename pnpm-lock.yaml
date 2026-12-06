@@ -69,6 +69,9 @@ importers:
       '@types/node':
         specifier: ^26.6.5
         version: 26.6.5
+      '@types/yargs':
+        specifier: ^17.0.35
+        version: 17.0.35
       '@vee-validate/zod':
         specifier: ^4.15.1
         version: 4.15.1(vue@3.5.46(typescript@6.0.3))(zod@3.25.76)
@@ -187,8 +190,8 @@ importers:
         specifier: ^5.0.5
         version: 5.0.5(@types/node@26.6.5)(@vitest/coverage-v8@5.0.5)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.1.5(@types/node@26.6.5)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.0))
       vrchat:
-        specifier: ^2.26.1-nightly.21
-        version: 2.26.1-nightly.21(supports-color@7.2.0)
+        specifier: ^2.26.1-nightly.27
+        version: 2.26.1-nightly.27(supports-color@7.2.0)
       vue:
         specifier: ^3.5.46
         version: 3.5.46(typescript@6.0.3)
@@ -222,9 +225,6 @@ importers:
       vue3-colorpicker:
         specifier: ^2.3.0
         version: 2.3.0(@aesoper/normal-utils@0.1.5)(@popperjs/core@2.11.8)(@vueuse/core@15.0.0(vue@3.5.46(typescript@6.0.3)))(gradient-parser@1.2.0)(lodash-es@4.18.1)(tinycolor2@1.6.0)(vue-types@4.2.1(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))
-      worker-timers:
-        specifier: ^8.0.34
-        version: 8.0.34
       yargs:
         specifier: ^18.2.0
         version: 18.2.0
@@ -369,10 +369,6 @@ packages:
     engines: {node: '>=6.9.0'}
     peerDependencies:
       '@babel/core': ^7.0.0-0
-
-  '@babel/runtime@7.29.7':
-    resolution: {integrity: sha512-Nq8OhGWiZIZGV6hLHoyAKLLcJihP/xFeBMGJoUrxTX2psI8dCifzLhZISFb+VWS3wFMRDmCGw5R+dOySCqPLhw==}
-    engines: {node: '>=6.9.0'}
 
   '@babel/template@7.29.7':
     resolution: {integrity: sha512-puq+Gf35oI24FeN11LkoUQFqv9uwNeWpxXZi/Ji3rRIoKAzKnxRaZ+Gkj0vKS9ZCiTESfng1N9LyOyXvo+m+Gg==}
@@ -1458,6 +1454,12 @@ packages:
   '@types/web-bluetooth@0.0.21':
     resolution: {integrity: sha512-oIQLCGWtcFZy2JW77j9k8nHzAOpqMHLQejDA48XXMWH6tjCQHz5RCFz1bzsmROyL6PUm+LLnUiI4BCn221inxA==}
 
+  '@types/yargs-parser@21.0.3':
+    resolution: {integrity: sha512-I4q9QU9MQv4oEOz4tAHJtNz1cwuLxn2F3xcc2iV5WdqLPpUnj30aUuxt1mAxYTG+oe8CZMV/+6rU4S4gRDzqtQ==}
+
+  '@types/yargs@17.0.35':
+    resolution: {integrity: sha512-qUHkeCyQFxMXg79wQfTtfndEC+N9ZZg76HJftDJp+qH2tV7Gj4OJi7l+PiWwJ+pWtW8GwSmqsDj/oymhrTWXjg==}
+
   '@vee-validate/zod@4.15.1':
     resolution: {integrity: sha512-329Z4TDBE5Vx0FdbA8S4eR9iGCFFUNGbxjpQ20ff5b5wGueScjocUIx9JHPa79LTG06RnlUR4XogQsjN4tecKA==}
     peerDependencies:
@@ -1829,9 +1831,6 @@ packages:
   brace-expansion@5.0.7:
     resolution: {integrity: sha512-7oFy703dxfY3/NLxC1fh2SUCQ0H9rmAY+5EpDVfXjUTTs+HEwR2nYaqLv+GWcTsumwxPfiz6CzCNkwXwBUwqCA==}
     engines: {node: 18 || 20 || >=22}
-
-  broker-factory@3.1.15:
-    resolution: {integrity: sha512-ko+aWvgNuP49meGrdjUu7rC+Y+Wai3cCPxP3xWwHsHfehFjOh5ZQM2yC4gEB2UddeZ/YXhm0K1eG/L6fxym2Og==}
 
   browserslist@4.28.6:
     resolution: {integrity: sha512-FQBYNK15VMslhLHpA7+n+n1GOlF1kId2xcCg7/j95f24AOF6VDYMNH4mFxF7KuaTdv627faazpOAjFzMrfJOUw==}
@@ -2224,10 +2223,6 @@ packages:
 
   fast-deep-equal@3.1.3:
     resolution: {integrity: sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==}
-
-  fast-unique-numbers@9.0.27:
-    resolution: {integrity: sha512-nDA9ADeINN8SA2u2wCtU+siWFTTDqQR37XvgPIDDmboWQeExz7X0mImxuaN+kJddliIqy2FpVRmnvRZ+j8i1/A==}
-    engines: {node: '>=18.2.0'}
 
   fast-uri@3.1.4:
     resolution: {integrity: sha512-8JnbkQ4juDyvYs4mgFGQqg4yCYtFDtUtmp2QIQq11ZZe5CFQ5wcqm1rqDgAh/QdMySuBnPzMUiJUNZG5N/AiQw==}
@@ -3531,8 +3526,8 @@ packages:
       jsdom:
         optional: true
 
-  vrchat@2.26.1-nightly.21:
-    resolution: {integrity: sha512-zsshW8r9vc7vAlzOMtBzePgnIEppchqYkrBBVig5TpaK1AEB4LXx+382B/8gH4ui+PU4/In3nUYaq4Lvf39zog==}
+  vrchat@2.26.1-nightly.27:
+    resolution: {integrity: sha512-AsXRsmoxXFoXLfxc3blveMTUfACE2BCoyEndz9Vw8OVSvpBL0tWFbpctvo2Qlra0YSwC4SLw8trdSYY2X3EoOg==}
 
   vscode-jsonrpc@10.0.2:
     resolution: {integrity: sha512-U6K7wa1t8jTZf7eoHJLKSNdHE0oi9r/+/4TSXWPSLQ2FSQVMYLR5TvzQHrYjwW/lLjq0eTm+pi8vWz4jSV7o4w==}
@@ -3713,18 +3708,6 @@ packages:
     resolution: {integrity: sha512-Tb2FUhB4vUsGQlfSquQLYkApkuPAFQXGFzxWKHHumVz2dK+X1RUm/HnID4+TfIGYJ1kTcwOaCk/buYCEJr6YjQ==}
     engines: {node: '>=20.11'}
     hasBin: true
-
-  worker-factory@7.0.50:
-    resolution: {integrity: sha512-hhwc0G+sFwM4qBuhJIUBn2p1Jf8v/FwmLUANBf/Q+Lt2uI8mfIZQhXaZQACodQD4R7Zp6cn/6702bIvNn2puJQ==}
-
-  worker-timers-broker@8.0.18:
-    resolution: {integrity: sha512-FrjzDVX1wKfZN0gRbCFqv8VHuTncG4sbI/WGEg4tSSQeIsnwqg4YBYWMAHYLJtUDEYYmiK65UKFrVMVk2irDSg==}
-
-  worker-timers-worker@9.0.15:
-    resolution: {integrity: sha512-KKUe7lZ/Aignr51H6hOUik8LwTnIgojH/1lwhli8A8qIEIyewogZTpNpMW5B6BF7nmwBOkUoTYgf1H3QShcjSA==}
-
-  worker-timers@8.0.34:
-    resolution: {integrity: sha512-WXL+Dqsm0G6dnC66rQsvM3tPT2adhbqSirWUCZGglkALOr8ocS0KlpU0iuKbjflJOlu3ydZikMEVrYnHOM9suw==}
 
   wrap-ansi@6.2.0:
     resolution: {integrity: sha512-r6lPcBGxZXlIcymEu7InxDMhdW0KDxpLgoFLcguasxCaJ/SOIZwINatK9KY/tf+ZrlywOKU0UDj3ATXUBfxJXA==}
@@ -3985,8 +3968,6 @@ snapshots:
       '@babel/plugin-syntax-typescript': 7.29.7(@babel/core@7.29.7(supports-color@7.2.0))
     transitivePeerDependencies:
       - supports-color
-
-  '@babel/runtime@7.29.7': {}
 
   '@babel/template@7.29.7':
     dependencies:
@@ -4879,6 +4860,12 @@ snapshots:
 
   '@types/web-bluetooth@0.0.21': {}
 
+  '@types/yargs-parser@21.0.3': {}
+
+  '@types/yargs@17.0.35':
+    dependencies:
+      '@types/yargs-parser': 21.0.3
+
   '@vee-validate/zod@4.15.1(vue@3.5.46(typescript@6.0.3))(zod@3.25.76)':
     dependencies:
       type-fest: 4.41.0
@@ -5372,13 +5359,6 @@ snapshots:
     dependencies:
       balanced-match: 4.0.4
 
-  broker-factory@3.1.15:
-    dependencies:
-      '@babel/runtime': 7.29.7
-      fast-unique-numbers: 9.0.27
-      tslib: 2.8.1
-      worker-factory: 7.0.50
-
   browserslist@4.28.6:
     dependencies:
       baseline-browser-mapping: 2.10.44
@@ -5820,11 +5800,6 @@ snapshots:
   exsolve@1.1.0: {}
 
   fast-deep-equal@3.1.3: {}
-
-  fast-unique-numbers@9.0.27:
-    dependencies:
-      '@babel/runtime': 7.29.7
-      tslib: 2.8.1
 
   fast-uri@3.1.4: {}
 
@@ -7036,7 +7011,7 @@ snapshots:
     transitivePeerDependencies:
       - msw
 
-  vrchat@2.26.1-nightly.21(supports-color@7.2.0):
+  vrchat@2.26.1-nightly.27(supports-color@7.2.0):
     dependencies:
       cacheable: 1.10.4
       debug: 4.4.3(supports-color@7.2.0)
@@ -7234,33 +7209,6 @@ snapshots:
       isexe: 4.0.0
 
   why-is-node-running@3.2.1: {}
-
-  worker-factory@7.0.50:
-    dependencies:
-      '@babel/runtime': 7.29.7
-      fast-unique-numbers: 9.0.27
-      tslib: 2.8.1
-
-  worker-timers-broker@8.0.18:
-    dependencies:
-      '@babel/runtime': 7.29.7
-      broker-factory: 3.1.15
-      fast-unique-numbers: 9.0.27
-      tslib: 2.8.1
-      worker-timers-worker: 9.0.15
-
-  worker-timers-worker@9.0.15:
-    dependencies:
-      '@babel/runtime': 7.29.7
-      tslib: 2.8.1
-      worker-factory: 7.0.50
-
-  worker-timers@8.0.34:
-    dependencies:
-      '@babel/runtime': 7.29.7
-      tslib: 2.8.1
-      worker-timers-broker: 8.0.18
-      worker-timers-worker: 9.0.15
 
   wrap-ansi@6.2.0:
     dependencies:

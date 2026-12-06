@@ -24,8 +24,6 @@ import { watchState } from '../services/watchState';
 
 import configRepository from '../services/config';
 
-import * as workerTimers from 'worker-timers';
-
 /**
  * @param ref
  */
@@ -210,7 +208,7 @@ function groupChange(ref, message) {
     });
 
     // delay to wait for json to be assigned to ref
-    workerTimers.setTimeout(() => saveCurrentUserGroups(), 100);
+    setTimeout(() => saveCurrentUserGroups(), 100);
 }
 
 /**
@@ -374,6 +372,8 @@ export function clearGroupMemberModerationDialog() {
     D.tables.logs.endDate = '';
     D.tables.logs.targetIds = [];
     D.tables.logs.targetDisplayName = '';
+    D.tables.logs.actorIds = [];
+    D.tables.logs.actorDisplayName = '';
     D.tables.logs.requestId++;
     if (D.activeTab === 'invites') {
         D.activeTab = 'members';
@@ -386,8 +386,9 @@ let moderationOpenRequestId = 0;
  * @param groupId
  * @param userId
  * @param {string} [inviteTab] Open on the Invites tab at this sub-tab ('sent' | 'join' | 'blocked')
+ * @param {{ id: string; displayName: string }} [historyUser] Open on the Logs tab filtered to this user
  */
-export function showGroupMemberModerationDialog(groupId, userId = '', inviteTab = '') {
+export function showGroupMemberModerationDialog(groupId, userId = '', inviteTab = '', historyUser = null) {
     const uiStore = useUiStore();
     const groupStore = useGroupStore();
     const isMainDialogOpen = uiStore.openDialog({
@@ -402,6 +403,7 @@ export function showGroupMemberModerationDialog(groupId, userId = '', inviteTab 
     D.id = groupId;
     D.openWithUserId = userId;
     D.loadInvitesOnOpen = Boolean(inviteTab);
+    D.openWithHistoryUser = historyUser;
     if (D.activeTab === 'invites') {
         D.activeTab = 'members';
     }
@@ -631,25 +633,26 @@ export function getGroupDialogGroup(groupId, existingRef) {
                     groupId
                 });
                 D.isGetGroupDialogGroupLoading = true;
-                groupRequest
-                    .getGroupInstances({
-                        groupId
-                    })
-                    .then((args) => {
-                        if (groupStore.groupDialog.id === args.params.groupId) {
-                            instanceStore.applyGroupDialogInstances(args.json.instances);
-                        }
-                        for (const json of args.json.instances) {
-                            instanceStore.applyInstance(json);
-                            queryRequest
-                                .fetch('world.dialog', {
-                                    worldId: json.world.id
-                                })
-                                .then((args1) => {
-                                    json.world = args1.ref;
-                                });
-                        }
-                    });
+                const canManageInstances = hasGroupPermission(ref, 'group-instance-manage');
+                (canManageInstances
+                    ? groupRequest.getGroupModerationInstances({ groupId })
+                    : groupRequest.getGroupInstances({ groupId })
+                ).then((args) => {
+                    const instances = canManageInstances ? args.json : args.json.instances;
+                    if (groupStore.groupDialog.id === args.params.groupId) {
+                        instanceStore.applyGroupDialogInstances(instances);
+                    }
+                    for (const json of instances) {
+                        instanceStore.applyInstance(json);
+                        queryRequest
+                            .fetch('world.dialog', {
+                                worldId: json.world.id
+                            })
+                            .then((args1) => {
+                                json.world = args1.ref;
+                            });
+                    }
+                });
                 getGroupDialogCalendar(groupId);
             }
             nextTick(() => (D.isGetGroupDialogGroupLoading = false));
@@ -735,7 +738,7 @@ export async function onGroupLeft(groupId) {
         groupChange(ref, 'Left group');
 
         // delay to wait for json to be assigned to ref
-        workerTimers.setTimeout(() => saveCurrentUserGroups(), 100);
+        setTimeout(() => saveCurrentUserGroups(), 100);
     }
 }
 

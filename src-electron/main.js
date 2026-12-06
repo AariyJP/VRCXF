@@ -341,6 +341,7 @@ function createWindow() {
         icon: path.join(rootDir, 'images/VRCX.png'),
         autoHideMenuBar: true,
         webPreferences: {
+            backgroundThrottling: false,
             preload: path.join(__dirname, 'preload.js')
         }
     });
@@ -497,6 +498,7 @@ function createOverlayWindowOffscreen() {
         webPreferences: {
             partition: 'vrcx-vr-overlay',
             offscreen: true,
+            backgroundThrottling: false,
             preload: path.join(__dirname, 'preload.js')
         }
     });

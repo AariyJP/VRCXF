@@ -61,7 +61,7 @@ vi.mock('../../../../services/config', () => ({
         init: vi.fn(),
         getString: vi.fn().mockImplementation((_k, d) => d ?? '{}'),
         setString: vi.fn(),
-        getBool: vi.fn().mockImplementation((_k, d) => d ?? false),
+        getBool: vi.fn().mockImplementation(async (_k, d) => d ?? false),
         setBool: vi.fn(),
         getInt: vi.fn().mockImplementation((_k, d) => d ?? 0),
         setInt: vi.fn(),
@@ -236,11 +236,11 @@ describe('UserDialogInfoTab.vue', () => {
     });
 
     describe('dom rendering', () => {
-        test('renders imported InstanceActionBar and Spinner components when conditions are met', () => {
+        test('renders InstanceActionBar for a real instance and no Spinner while idle', () => {
             const wrapper = mountComponent();
 
             expect(wrapper.find('instance-action-bar-stub').exists()).toBe(true);
-            expect(wrapper.find('spinner-stub').exists()).toBe(true);
+            expect(wrapper.find('spinner-stub').exists()).toBe(false);
         });
     });
 });

@@ -23,8 +23,6 @@ import { runUpdateFriendFlow } from '../coordinators/friendPresenceCoordinator';
 import { runSetCurrentUserLocationFlow } from '../coordinators/locationCoordinator';
 import { watchState } from './watchState';
 
-import * as workerTimers from 'worker-timers';
-
 let webSocket = null;
 let lastWebSocketMessage = '';
 export const WEBSOCKET_AUTO_CONNECT_KEY = 'VRCX_wsAutoConnect';
@@ -139,7 +137,7 @@ function connectWebSocket(token) {
         if (!webSocketClosedGracefully || AppDebug.debugWebSocket) {
             console.log('WebSocket closed', { code, reason });
         }
-        workerTimers.setTimeout(() => {
+        setTimeout(() => {
             if (watchState.isLoggedIn && watchState.isFriendsLoaded && webSocket === null) {
                 initWebsocket();
             }
@@ -548,6 +546,7 @@ function handlePipeline(args) {
             } else if (contentType === 'inventory') {
                 if (galleryStore.galleryDialogVisible && !galleryStore.galleryDialogInventoryLoading) {
                     galleryStore.getInventory();
+                    galleryStore.refreshInventoryTab();
                 }
                 refreshOwnedItems();
                 // on consuming a bundle
