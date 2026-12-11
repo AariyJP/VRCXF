@@ -39,7 +39,7 @@ Windows / Linux の GitHub 配布版は、アプリ内から Stable / Nightly �
 ### 🌐 Browser 版
 
 - インストール不要で、一般的な Web ブラウザから利用できます
-- VRChat REST は同一オリジン経由で中継し、WebSocket は pipeline へ直接接続します
+- VRChat REST (`/api/1`) と WebSocket (`/ws`) は、同一オリジンの Cloudflare Pages Functions 経由で中継します
 - データベースや Cookie はブラウザ側（IndexedDB など）に保存します
 - Google Drive へのデータベースバックアップにも対応しています
 - ゲームログ監視・Discord Rich Presence・VR オーバーレイなど、ネイティブ依存の機能は利用できません

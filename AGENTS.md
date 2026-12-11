@@ -322,7 +322,7 @@ C#（Windows は `Dotnet/LogWatcher.cs` から 1 行ずつ投げっぱなし）�
 ## VRChat API
 
 - REST エンドポイントベース: `https://api.vrchat.cloud/api/1`（Browser のみ同一オリジンの `/api/1` を経由。VRChat が CORS ヘッダーを返さないため）
-- WebSocket ベース: `wss://pipeline.vrchat.cloud`（Browser のみ同一オリジンの `/ws` を経由。pipeline は `?auth=` のセッションを作成した IP と接続元 IP を照合し、一致しないと `authToken doesn't correspond with an active session` を返すため、REST と同じ Cloudflare 経由で接続する）
+- WebSocket ベース: `wss://pipeline.vrchat.cloud`（Browser のみ同一オリジンの `/ws` を経由。pipeline は `?auth=` のセッションを作成した IP と接続元 IP を照合し、一致しないと `authToken doesn't correspond with an active session` を返すため、REST と同じ Cloudflare 経由で接続する）。接続先の正本は `src/services/appConfig.js`、接続処理は `src/services/websocket.js`、中継実装は `functions/ws/[[path]].ts`
 - リクエスト経路: `src/services/request.js` → `src/services/webapi.js` → ネイティブ `WebApi`
 - `src/services/request.js` に GET 重複排除ウィンドウと 404/403 抑制ウィンドウがある（具体値は同ファイルを参照）
 
@@ -435,7 +435,7 @@ dotnet build Dotnet\VRCX-Electron.csproj -p:Configuration=Release -p:Platform=AR
 - リリース CI は Browser 向けバンドルを `VRCXF_bundle.zip` としてリリースアセットに含める（`.github/workflows/release.yml` の `build_bundle` ジョブ）
 - `NIGHTLY` は development 時または version suffix が 7 文字の hash のとき true
 - `window.electron` は macOS/Linux のみ
-- `pnpm dev` は Vite 開発サーバーだけを起動する。`src/vite.config.js` の `/api/1` プロキシ先である Cloudflare Pages Functions (`npx wrangler pages dev`、既定で 8788 番) は別途起動が必要。ビルド成果物が無くても起動できる
+- `pnpm dev` は Vite 開発サーバーだけを起動する。`src/vite.config.js` の `/api/1`、`/api/google`、`/ws` のプロキシ先である Cloudflare Pages Functions (`npx wrangler pages dev`、既定で 8788 番) は別途起動が必要。ビルド成果物が無くても起動できる
 - `BROWSER` ターゲットでは `src/ipc-browser/index.js` が `WebApi`（fetch + Cookie 中継）、`SQLite`（sql.js + IndexedDB）、設定ストレージ、DB インポートを実装する。DB インポートは SQLite ヘッダーと `PRAGMA quick_check` を検証してから IndexedDB と実行中 DB を置き換える
 - `LogWatcher` / `Discord` / ゲーム起動 / レジストリ操作 / スクリーンショット等のネイティブ依存機能は Browser ではスタブのため動作しない
 - Diagnostics の DevTools Console は Browser 専用ではなく全プラットフォーム共通。`src/app.js` から `src/services/browserConsoleLog.js` を無条件 import し、console API、グローバルエラー、未処理 Promise rejection を最大 500 件までメモリ内だけに保持する。コマンド実行欄はあるがログの永続化は行わない
