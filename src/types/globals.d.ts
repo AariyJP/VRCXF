@@ -53,8 +53,6 @@ declare global {
                 Function: (event: any, size: { width: number; height: number }) => void
             ) => () => void;
             onWindowStateChange: (Function: (event: any, state: { windowState: any }) => void) => () => void;
-            onBrowserFocus: (Function: (event: any) => void) => () => void;
-            onBrowserBlur: (Function: (event: any) => void) => () => void;
             restartApp: () => Promise<void>;
             focusSelfWindow: () => Promise<void>;
             getOverlayWindow: () => Promise<boolean>;
@@ -201,6 +199,10 @@ declare global {
         GetColourBulk(userIds: string[]): Promise<Record<string, number>>;
         SetAppLauncherSettings(enabled: boolean, killOnExit: boolean, runProcessOnce: boolean): Promise<void>;
         GetScreenshotBase64(path: string): Promise<string | null>;
+        GetImageBase64(path: string): Promise<string | null>;
+        GetScreenshotFolderFiles(path: string): Promise<string>;
+        GetLastUGCImage(ugcFolderPath: string, category: string): Promise<string | null>;
+        GetScreenshotThumbnail(path: string): Promise<string | null>;
         GetAudioBase64(path: string): Promise<string | null>;
         TryOpenInstanceInVrc(launchUrl: string): Promise<boolean>;
 
