@@ -40,6 +40,8 @@ declare global {
             getArch: () => Promise<string>;
             getName: () => Promise<string>;
             getClipboardText: () => Promise<string>;
+            setClipboardText: (text: string) => Promise<void>;
+            setClipboardImage: (base64: string) => Promise<void>;
             getNoUpdater: () => Promise<boolean>;
             setTrayIconNotification: (notify: boolean) => Promise<void>;
             flashWindow: () => Promise<void>;
@@ -171,6 +173,8 @@ declare global {
         ChangeTheme(value: number): Promise<void>;
         DoFunny(): Promise<void>;
         GetClipboard(): Promise<string>;
+        SetClipboardText(text: string): Promise<void>;
+        SetClipboardImage(base64: string): Promise<void>;
         SetStartup(enabled: boolean): Promise<void>;
         CopyImageToClipboard(path: string): Promise<void>;
         FlashWindow(): Promise<void>;

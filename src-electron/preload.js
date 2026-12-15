@@ -44,6 +44,8 @@ contextBridge.exposeInMainWorld('electron', {
     getArch: () => ipcRenderer.invoke('app:getArch'),
     getName: () => ipcRenderer.invoke('app:getName'),
     getClipboardText: () => ipcRenderer.invoke('app:getClipboardText'),
+    setClipboardText: (text) => ipcRenderer.invoke('app:setClipboardText', text),
+    setClipboardImage: (base64) => ipcRenderer.invoke('app:setClipboardImage', base64),
     getNoUpdater: () => ipcRenderer.invoke('app:getNoUpdater'),
     setTrayIconNotification: (notify) => ipcRenderer.invoke('app:setTrayIconNotification', notify),
     flashWindow: () => ipcRenderer.invoke('app:flashWindow'),
