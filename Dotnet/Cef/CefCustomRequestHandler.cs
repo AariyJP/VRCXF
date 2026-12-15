@@ -30,7 +30,8 @@ namespace VRCX
             if (targetUrl.StartsWith("about:blank"))
                 return false;
 
-            _logger.Debug("Blocking OnOpenUrlFromTab: {TargetUrl}", targetUrl);
+            _logger.Debug("Blocking OnOpenUrlFromTab: {TargetUrl}",
+                targetUrl);
 
             return true;
         }

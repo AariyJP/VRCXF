@@ -476,9 +476,8 @@
     import WorldAllowedDomainsDialog from './WorldAllowedDomainsDialog.vue';
 
     const { currentUser, userDialog } = storeToRefs(useUserStore());
-    const worldStore = useWorldStore();
-    const { worldDialog } = storeToRefs(worldStore);
-    const { cachedWorlds } = worldStore;
+    const { worldDialog } = storeToRefs(useWorldStore());
+    const { cachedWorlds } = useWorldStore();
     const { lastLocation } = storeToRefs(useLocationStore());
     const { canOpenInstanceInGame } = useInviteStore();
     const { showFavoriteDialog } = useFavoriteStore();

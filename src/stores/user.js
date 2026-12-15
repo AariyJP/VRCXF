@@ -14,7 +14,6 @@ import {
 } from '../shared/utils';
 import { getAllUserMemos } from '../coordinators/memoCoordinator';
 import { queryRequest, userRequest, cosmeticsRequest, marketplaceRequest } from '../api';
-import { AppDebug } from '../services/appConfig';
 import { database } from '../services/database';
 import { processBulk } from '../services/request';
 import { runUpdateCurrentUserLocationFlow } from '../coordinators/locationCoordinator';
@@ -801,13 +800,6 @@ export const useUserStore = defineStore('User', () => {
     /**
      * @param {string} value
      */
-    function setUserDialogActiveTab(value) {
-        userDialog.value.activeTab = value;
-    }
-
-    /**
-     * @param {string} value
-     */
     function setCurrentUserColour(value) {
         currentUser.value.$userColour = value;
     }
@@ -1103,7 +1095,6 @@ export const useUserStore = defineStore('User', () => {
         setUserDialogMemo,
         setUserDialogVisible,
         setUserDialogIsFavorite,
-        setUserDialogActiveTab,
         setCurrentUserColour,
         setCurrentUserLocationState,
         setCurrentUserTravelingToTime,

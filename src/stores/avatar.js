@@ -79,13 +79,6 @@ export const useAvatarStore = defineStore('Avatar', () => {
     }
 
     /**
-     * @param {string} value
-     */
-    function setAvatarDialogActiveTab(value) {
-        avatarDialog.value.activeTab = value;
-    }
-
-    /**
      * @param {string} avatarId
      * @returns {Promise<{ id: string; url: string }[]>}
      */
@@ -205,7 +198,6 @@ export const useAvatarStore = defineStore('Avatar', () => {
         setLoadingToastId,
         setAvatarDialogVisible,
         setAvatarDialogIsFavorite,
-        setAvatarDialogActiveTab,
         setAvatarDialogLoading
     };
 });

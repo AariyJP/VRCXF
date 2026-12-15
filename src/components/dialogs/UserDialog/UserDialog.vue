@@ -22,8 +22,8 @@
                 :items="userDialogTabs"
                 :activeColor="userDialogTabColor"
                 :unmount-on-hide="false"
-                :background="true"
                 fill
+                :background="true"
                 class="md:min-h-0 md:flex-1 max-md:[&_[role=tabpanel]]:flex-none max-md:[&_[role=tabpanel]]:overflow-visible"
                 @update:modelValue="userDialogTabClick">
                 <template #Info>
@@ -56,6 +56,7 @@
 
                 <template #JSON>
                     <DialogJsonTab
+                        class="rounded-xl bg-(--profile-card) p-2"
                         :tree-data="treeData"
                         :tree-data-key="treeData?.user?.id"
                         :dialog-id="userDialog.id"
@@ -136,25 +137,16 @@
             { value: 'Info', label: t('dialog.user.info.header') },
             { value: 'Groups', label: t('dialog.user.groups.header') },
             { value: 'Worlds', label: t('dialog.user.worlds.header') },
-            {
-                value: 'favorite-worlds',
-                label: t('dialog.user.favorite_worlds.header')
-            },
+            { value: 'favorite-worlds', label: t('dialog.user.favorite_worlds.header') },
             { value: 'Avatars', label: t('dialog.user.avatars.header') },
             { value: 'JSON', label: t('dialog.user.json.header') }
         ];
         if (userDialog.value.id !== currentUser.value.id && !currentUser.value.hasSharedConnectionsOptOut) {
-            tabs.splice(1, 0, {
-                value: 'mutual',
-                label: t('dialog.user.mutual_friends.header')
-            });
+            tabs.splice(1, 0, { value: 'mutual', label: t('dialog.user.mutual_friends.header') });
         }
         // Insert Activity before JSON
         const jsonIdx = tabs.findIndex((tab) => tab.value === 'JSON');
-        tabs.splice(jsonIdx, 0, {
-            value: 'Activity',
-            label: t('dialog.user.activity.header')
-        });
+        tabs.splice(jsonIdx, 0, { value: 'Activity', label: t('dialog.user.activity.header') });
         return tabs;
     });
     const infoTabRef = ref(null);
@@ -253,7 +245,7 @@
      * @param user
      */
     function getUserStateText(user) {
-        let state;
+        let state = '';
         if (user.state === 'active') {
             state = t('dialog.user.status.active');
         } else if (user.state === 'offline') {
