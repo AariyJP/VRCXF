@@ -16,7 +16,16 @@
                     :close-on-select="true"
                     :deselect-on-reselect="true"
                     :maxHeight="230">
+                    <template #trigger="{ text }">
+                        <span class="flex min-w-0 items-center gap-2">
+                            <span v-if="defaultEmojiIcons[text]" aria-hidden="true">{{ defaultEmojiIcons[text] }}</span>
+                            <span class="truncate">{{ text || t('dialog.boop_dialog.select_default_emoji') }}</span>
+                        </span>
+                    </template>
                     <template #item="{ item, selected }">
+                        <span v-if="defaultEmojiIcons[item.label]" aria-hidden="true">{{
+                            defaultEmojiIcons[item.label]
+                        }}</span>
                         <span v-text="item.label"></span>
                         <CheckIcon :class="['ml-auto size-4', selected ? 'opacity-100' : 'opacity-0']" />
                     </template>
@@ -91,6 +100,60 @@
 
     const fileId = ref('');
     const displayName = ref('');
+
+    const defaultEmojiIcons = {
+        Angry: '😠',
+        Blushing: '😳',
+        Crying: '😢',
+        Frown: '☹️',
+        'Hand Wave': '👋',
+        'Hang Ten': '🤙',
+        'In Love': '😍',
+        'Jack O Lantern': '🎃',
+        Kiss: '😘',
+        Laugh: '😂',
+        Skull: '💀',
+        Smile: '😊',
+        'Spooky Ghost': '👻',
+        Stoic: '😐',
+        Sunglasses: '😎',
+        Thinking: '🤔',
+        'Thumbs Down': '👎',
+        'Thumbs Up': '👍',
+        'Tongue Out': '😛',
+        Wow: '😮',
+        'Arrow Point': '➡️',
+        Hourglass: '⌛',
+        Keyboard: '⌨️',
+        Shush: '🤫',
+        Bats: '🦇',
+        Cloud: '☁️',
+        Fire: '🔥',
+        'Snow Fall': '🌨️',
+        Splash: '💦',
+        Web: '🕸️',
+        Beer: '🍺',
+        Candy: '🍬',
+        Champagne: '🍾',
+        Drink: '🥤',
+        'Ice Cream': '🍦',
+        Pineapple: '🍍',
+        Pizza: '🍕',
+        Tomato: '🍅',
+        Confetti: '🎊',
+        Gift: '🎁',
+        Gifts: '🎁',
+        'Life Ring': '🛟',
+        Money: '💰',
+        Boo: '👻',
+        'Broken Heart': '💔',
+        Exclamation: '❗',
+        Heart: '❤️',
+        'Music Note': '🎵',
+        Question: '❓',
+        Stop: '🛑',
+        Zzz: '💤'
+    };
 
     watch(
         () => sendBoopDialog.value.visible,
