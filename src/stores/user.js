@@ -14,7 +14,6 @@ import {
 } from '../shared/utils';
 import { getAllUserMemos } from '../coordinators/memoCoordinator';
 import { queryRequest, userRequest, cosmeticsRequest, marketplaceRequest } from '../api';
-import { AppDebug } from '../services/appConfig';
 import { database } from '../services/database';
 import { processBulk } from '../services/request';
 import { runUpdateCurrentUserLocationFlow } from '../coordinators/locationCoordinator';
@@ -297,8 +296,6 @@ export const useUserStore = defineStore('User', () => {
         pronouns: '',
         bio: '',
         bioLinks: [],
-        ageVerified: false,
-        ageVerificationStatus: '',
         socialStatusHistoryTable: [],
         bannerColor: '',
         bannerUrl: '',
@@ -803,13 +800,6 @@ export const useUserStore = defineStore('User', () => {
     /**
      * @param {string} value
      */
-    function setUserDialogActiveTab(value) {
-        userDialog.value.activeTab = value;
-    }
-
-    /**
-     * @param {string} value
-     */
     function setCurrentUserColour(value) {
         currentUser.value.$userColour = value;
     }
@@ -869,8 +859,6 @@ export const useUserStore = defineStore('User', () => {
         D.status = currentUser.value.status;
         D.statusDescription = currentUser.value.statusDescription;
         D.pronouns = currentUser.value.pronouns;
-        D.ageVerified = currentUser.value.ageVerified;
-        D.ageVerificationStatus = currentUser.value.ageVerificationStatus;
         D.bannerColor = currentUser.value.bannerColor;
         D.bannerUrl = currentUser.value.bannerUrl;
         D.bannerType = currentUser.value.bannerType;
@@ -994,6 +982,16 @@ export const useUserStore = defineStore('User', () => {
         });
     }
 
+    async function toggleAgeVerificationVisibility() {
+        const isHidden = currentUser.value.ageVerificationStatus === 'hidden';
+        if (!(await confirmCurrentUserToggle(t('dialog.user.info.display_age_verification'), isHidden))) {
+            return;
+        }
+        userRequest.saveCurrentUser({
+            ageVerificationStatus: isHidden ? '18+' : 'hidden'
+        });
+    }
+
     async function toggleReducedProfileAnimations() {
         const accessReduceDecorAnim = !currentUserClientConfig.value.accessReduceDecorAnim;
         if (
@@ -1097,7 +1095,6 @@ export const useUserStore = defineStore('User', () => {
         setUserDialogMemo,
         setUserDialogVisible,
         setUserDialogIsFavorite,
-        setUserDialogActiveTab,
         setCurrentUserColour,
         setCurrentUserLocationState,
         setCurrentUserTravelingToTime,
@@ -1109,6 +1106,7 @@ export const useUserStore = defineStore('User', () => {
         checkNote,
         toggleSharedConnectionsOptOut,
         toggleDiscordFriendsOptOut,
+        toggleAgeVerificationVisibility,
         toggleAllowBooping,
         toggleReducedProfileAnimations,
         toggleAvatarCopying,

@@ -273,6 +273,16 @@ ipcMain.handle('app:getName', () => {
 ipcMain.handle('app:getClipboardText', () => {
     return clipboard.readText();
 });
+ipcMain.handle('app:setClipboardText', (_event, text) => {
+    clipboard.writeText(text);
+});
+ipcMain.handle('app:setClipboardImage', (_event, base64) => {
+    const image = nativeImage.createFromBuffer(Buffer.from(base64, 'base64'));
+    if (image.isEmpty()) {
+        throw new Error('Invalid clipboard image');
+    }
+    clipboard.writeImage(image);
+});
 
 ipcMain.handle('app:getNoUpdater', () => {
     return noUpdater;
@@ -460,11 +470,6 @@ function createWindow() {
 
     mainWindow.on('focus', () => {
         mainWindow.flashFrame(false);
-        mainWindow.webContents.send('onBrowserFocus');
-    });
-
-    mainWindow.on('blur', () => {
-        mainWindow.webContents.send('onBrowserBlur');
     });
 }
 

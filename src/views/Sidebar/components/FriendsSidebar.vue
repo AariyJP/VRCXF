@@ -248,6 +248,7 @@
         </div>
         <BackToTop :virtualizer="virtualizer" :target="scrollViewportRef" :tooltip="false" />
         <EditProfileDialog :edit-profile-dialog="editProfileDialog" />
+        <NewInstanceDialog :new-instance-dialog-location-tag="newInstanceDialogLocationTag" />
     </div>
 </template>
 
@@ -279,7 +280,6 @@
         useFavoriteStore,
         useFriendStore,
         useGameStore,
-        useInstanceStore,
         useLaunchStore,
         useLocationStore,
         useUserStore
@@ -297,6 +297,7 @@
     import FriendItem from './FriendItem.vue';
     import Location from '../../../components/Location.vue';
     import EditProfileDialog from '../../../components/dialogs/UserDialog/EditProfileDialog.vue';
+    import NewInstanceDialog from '../../../components/dialogs/NewInstanceDialog/NewInstanceDialog.vue';
     import configRepository from '../../../services/config';
     import { useStatusPresets } from '../../../components/dialogs/UserDialog/composables/useStatusPresets';
     import { Button } from '../../../components/ui/button';
@@ -324,6 +325,7 @@
     const userStore = useUserStore();
     const { showSendBoopDialog, showEditProfileDialog } = userStore;
     const launchStore = useLaunchStore();
+    const newInstanceDialogLocationTag = ref('');
     const { favoriteFriendGroups, groupedByGroupKeyFavoriteFriends, localFriendFavorites } =
         storeToRefs(useFavoriteStore());
     const { lastLocation, lastLocationDestination } = storeToRefs(useLocationStore());
@@ -774,15 +776,13 @@
             });
     }
 
-    async function launchHomeWorld() {
+    function launchHomeWorld() {
         const homeLocation = currentUser.value.homeLocation;
-        const args = await useInstanceStore().createNewInstance(parseLocation(homeLocation).worldId || homeLocation);
-        const location = args?.json?.location;
-        if (!location) {
-            toast.error(t('message.instance.create_failed'));
-            return;
-        }
-        launchStore.showLaunchDialog(location, args.json.shortName || args.json.secureName);
+        const worldId = parseLocation(homeLocation).worldId || homeLocation;
+        newInstanceDialogLocationTag.value = '';
+        nextTick(() => {
+            newInstanceDialogLocationTag.value = worldId;
+        });
     }
 
     function openEditProfileFromSidebar() {

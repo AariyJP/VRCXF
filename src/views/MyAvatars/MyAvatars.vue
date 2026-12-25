@@ -5,12 +5,13 @@
                 type="single"
                 :model-value="viewMode"
                 variant="outline"
+                size="sm"
                 @update:model-value="handleViewModeChange">
                 <TooltipWrapper :content="t('view.my_avatars.grid_view')" side="bottom" :delay-duration="300">
                     <ToggleGroupItem
                         value="grid"
                         class="px-2"
-                        :class="viewMode === 'grid' && 'bg-accent text-accent-foreground'"
+                        :class="viewMode === 'grid' && 'bg-accent text-accent-foreground dark:bg-accent'"
                         :ariaLabel="t('view.my_avatars.grid_view')">
                         <LayoutGrid class="size-4" />
                     </ToggleGroupItem>
@@ -19,7 +20,7 @@
                     <ToggleGroupItem
                         value="table"
                         class="px-2"
-                        :class="viewMode === 'table' && 'bg-accent text-accent-foreground'"
+                        :class="viewMode === 'table' && 'bg-accent text-accent-foreground dark:bg-accent'"
                         :ariaLabel="t('view.my_avatars.table_view')">
                         <List class="size-4" />
                     </ToggleGroupItem>
@@ -126,14 +127,18 @@
             <span v-if="isLoading" class="text-muted-foreground text-sm">
                 {{ t('view.friends_locations.loading_more') }}
             </span>
-            <Input v-model="searchText" :placeholder="t('view.search.search_placeholder')" class="h-8 w-80" />
+            <InputGroupSearch
+                v-model="searchText"
+                size="sm"
+                clearable
+                :placeholder="t('view.search.search_placeholder')"
+                class="w-80" />
 
             <DropdownMenu v-if="viewMode === 'grid'">
                 <DropdownMenuTrigger as-child>
                     <Button
-                        class="rounded-full"
                         size="icon-sm"
-                        variant="ghost"
+                        variant="outline"
                         :ariaLabel="t('view.settings.appearance.appearance.header')">
                         <SettingsIcon class="size-4" />
                     </Button>
@@ -166,7 +171,7 @@
 
             <Button
                 size="icon-sm"
-                variant="ghost"
+                variant="outline"
                 :disabled="isLoading"
                 @click="refreshAvatars"
                 :ariaLabel="t('view.charts.instance_activity.refresh')">
@@ -344,7 +349,7 @@
     import { readFileAsBase64, withUploadTimeout } from '../../shared/utils/imageUpload';
     import { Badge } from '../../components/ui/badge';
     import { Button } from '../../components/ui/button';
-    import { Input } from '../../components/ui/input';
+    import { InputGroupSearch } from '../../components/ui/input-group';
     import { Slider } from '../../components/ui/slider';
     import { TooltipWrapper } from '../../components/ui/tooltip';
     import { avatarRequest } from '../../api';

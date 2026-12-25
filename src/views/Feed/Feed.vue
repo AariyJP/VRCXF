@@ -33,7 +33,7 @@
                                             size="sm"
                                             :aria-label="t('view.feed.date_filter_tooltip')"
                                             :class="[
-                                                'mx-2 h-8 gap-1.5',
+                                                'mr-2 h-8 gap-1.5',
                                                 hasDateFilter &&
                                                     'bg-accent text-accent-foreground dark:bg-accent dark:hover:bg-accent'
                                             ]">
@@ -186,7 +186,8 @@
                             </DropdownMenuContent>
                         </DropdownMenu>
                     </div>
-                    <InputGroupField
+                    <InputGroupSearch
+                        size="sm"
                         class="ml-2 min-w-0 flex-1 md:flex-[0.4]"
                         v-model="feedTable.search"
                         :placeholder="t('view.feed.search_placeholder')"
@@ -221,7 +222,7 @@
     import { Badge } from '../../components/ui/badge';
     import { Button } from '../../components/ui/button';
     import { DataTableLayout } from '../../components/ui/data-table';
-    import { InputGroupField } from '../../components/ui/input-group';
+    import { InputGroupSearch } from '../../components/ui/input-group';
     import { RangeCalendar } from '../../components/ui/range-calendar';
     import { Switch } from '../../components/ui/switch';
     import { Toggle } from '../../components/ui/toggle';

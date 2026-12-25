@@ -95,144 +95,135 @@ export const useAdvancedSettingsStore = defineStore('AdvancedSettings', () => {
         { flush: 'sync' }
     );
 
-    let initAdvancedSettingsPromise;
-
     async function initAdvancedSettings() {
-        if (initAdvancedSettingsPromise) {
-            return initAdvancedSettingsPromise;
+        const [
+            enablePrimaryPasswordConfig,
+            bioLanguageConfig,
+            relaunchVRChatAfterCrashConfig,
+            vrcQuitFixConfig,
+            autoSweepVRChatCacheConfig,
+            selfInviteOverrideConfig,
+            webSocketAutoConnectEnabledConfig,
+            saveInstancePrintsConfig,
+            cropInstancePrintsConfig,
+            saveInstanceStickersConfig,
+            avatarRemoteDatabaseConfig,
+            enableAppLauncherConfig,
+            enableAppLauncherAutoCloseConfig,
+            enableAppLauncherRunProcessOnceConfig,
+            screenshotHelperConfig,
+            screenshotHelperModifyFilenameConfig,
+            screenshotHelperCopyToClipboardConfig,
+            youTubeApiConfig,
+            youTubeApiKeyConfig,
+            translationApiConfig,
+            translationApiKeyConfig,
+            translationApiTypeConfig,
+            translationApiEndpointConfig,
+            translationApiModelConfig,
+            translationApiPromptConfig,
+            progressPieConfig,
+            progressPieFilterConfig,
+            showConfirmationOnSwitchAvatarConfig,
+            gameLogDisabledConfig,
+            avatarAutoCleanupConfig,
+            ugcFolderPathConfig,
+            autoDeleteOldPrintsConfig,
+            notificationOpacityConfig,
+            saveInstanceEmojiConfig,
+            vrcRegistryAutoBackupConfig,
+            vrcRegistryAskRestoreConfig,
+            sentryErrorReportingConfig
+        ] = await Promise.all([
+            configRepository.getBool('enablePrimaryPassword', false),
+            configRepository.getString('VRCX_bioLanguage'),
+            configRepository.getBool('VRCX_relaunchVRChatAfterCrash', false),
+            configRepository.getBool('VRCX_vrcQuitFix', true),
+            configRepository.getBool('VRCX_autoSweepVRChatCache', false),
+            configRepository.getBool('VRCX_selfInviteOverride', false),
+            configRepository.getBool(WEBSOCKET_AUTO_CONNECT_KEY, false),
+            configRepository.getBool('VRCX_saveInstancePrints', false),
+            configRepository.getBool('VRCX_cropInstancePrints', false),
+            configRepository.getBool('VRCX_saveInstanceStickers', false),
+            configRepository.getBool('VRCX_avatarRemoteDatabase', true),
+            configRepository.getBool('VRCX_enableAppLauncher', true),
+            configRepository.getBool('VRCX_enableAppLauncherAutoClose', true),
+            configRepository.getBool('VRCX_enableAppLauncherRunProcessOnce', true),
+            configRepository.getBool('VRCX_screenshotHelper', true),
+            configRepository.getBool('VRCX_screenshotHelperModifyFilename', false),
+            configRepository.getBool('VRCX_screenshotHelperCopyToClipboard', false),
+            configRepository.getBool('VRCX_youtubeAPI', false),
+            configRepository.getString('VRCX_youtubeAPIKey', ''),
+            configRepository.getBool('VRCX_translationAPI', false),
+            configRepository.getString('VRCX_translationAPIKey', ''),
+            configRepository.getString('VRCX_translationAPIType', 'google'),
+            configRepository.getString('VRCX_translationAPIEndpoint', ''),
+            configRepository.getString('VRCX_translationAPIModel', ''),
+            configRepository.getString('VRCX_translationAPIPrompt', ''),
+            configRepository.getBool('VRCX_progressPie', false),
+            configRepository.getBool('VRCX_progressPieFilter', true),
+            configRepository.getBool('VRCX_showConfirmationOnSwitchAvatar', false),
+            configRepository.getBool('VRCX_gameLogDisabled', false),
+            configRepository.getString('VRCX_avatarAutoCleanup', 'Off'),
+            configRepository.getString('VRCX_userGeneratedContentPath', ''),
+            configRepository.getBool('VRCX_autoDeleteOldPrints', false),
+            configRepository.getFloat('VRCX_notificationOpacity', 100),
+            configRepository.getBool('VRCX_saveInstanceEmoji', false),
+            configRepository.getBool('VRCX_vrcRegistryAutoBackup', true),
+            configRepository.getBool('VRCX_vrcRegistryAskRestore', true),
+            configRepository.getString('VRCX_SentryEnabled', '')
+        ]);
+
+        if (!bioLanguageConfig || !languageCodes.includes(bioLanguageConfig)) {
+            bioLanguage.value = 'en';
+        } else {
+            bioLanguage.value = bioLanguageConfig;
         }
-        initAdvancedSettingsPromise = (async () => {
-            const [
-                enablePrimaryPasswordConfig,
-                bioLanguageConfig,
-                relaunchVRChatAfterCrashConfig,
-                vrcQuitFixConfig,
-                autoSweepVRChatCacheConfig,
-                selfInviteOverrideConfig,
-                webSocketAutoConnectEnabledConfig,
-                saveInstancePrintsConfig,
-                cropInstancePrintsConfig,
-                saveInstanceStickersConfig,
-                avatarRemoteDatabaseConfig,
-                enableAppLauncherConfig,
-                enableAppLauncherAutoCloseConfig,
-                enableAppLauncherRunProcessOnceConfig,
-                screenshotHelperConfig,
-                screenshotHelperModifyFilenameConfig,
-                screenshotHelperCopyToClipboardConfig,
-                youTubeApiConfig,
-                youTubeApiKeyConfig,
-                translationApiConfig,
-                translationApiKeyConfig,
-                translationApiTypeConfig,
-                translationApiEndpointConfig,
-                translationApiModelConfig,
-                translationApiPromptConfig,
-                progressPieConfig,
-                progressPieFilterConfig,
-                showConfirmationOnSwitchAvatarConfig,
-                gameLogDisabledConfig,
-                avatarAutoCleanupConfig,
-                ugcFolderPathConfig,
-                autoDeleteOldPrintsConfig,
-                notificationOpacityConfig,
-                saveInstanceEmojiConfig,
-                vrcRegistryAutoBackupConfig,
-                vrcRegistryAskRestoreConfig,
-                sentryErrorReportingConfig
-            ] = await Promise.all([
-                configRepository.getBool('enablePrimaryPassword', false),
-                configRepository.getString('VRCX_bioLanguage'),
-                configRepository.getBool('VRCX_relaunchVRChatAfterCrash', false),
-                configRepository.getBool('VRCX_vrcQuitFix', true),
-                configRepository.getBool('VRCX_autoSweepVRChatCache', false),
-                configRepository.getBool('VRCX_selfInviteOverride', false),
-                configRepository.getBool(WEBSOCKET_AUTO_CONNECT_KEY, false),
-                configRepository.getBool('VRCX_saveInstancePrints', false),
-                configRepository.getBool('VRCX_cropInstancePrints', false),
-                configRepository.getBool('VRCX_saveInstanceStickers', false),
-                configRepository.getBool('VRCX_avatarRemoteDatabase', true),
-                configRepository.getBool('VRCX_enableAppLauncher', true),
-                configRepository.getBool('VRCX_enableAppLauncherAutoClose', true),
-                configRepository.getBool('VRCX_enableAppLauncherRunProcessOnce', true),
-                configRepository.getBool('VRCX_screenshotHelper', true),
-                configRepository.getBool('VRCX_screenshotHelperModifyFilename', false),
-                configRepository.getBool('VRCX_screenshotHelperCopyToClipboard', false),
-                configRepository.getBool('VRCX_youtubeAPI', false),
-                configRepository.getString('VRCX_youtubeAPIKey', ''),
-                configRepository.getBool('VRCX_translationAPI', false),
-                configRepository.getString('VRCX_translationAPIKey', ''),
-                configRepository.getString('VRCX_translationAPIType', 'google'),
-                configRepository.getString('VRCX_translationAPIEndpoint', ''),
-                configRepository.getString('VRCX_translationAPIModel', ''),
-                configRepository.getString('VRCX_translationAPIPrompt', ''),
-                configRepository.getBool('VRCX_progressPie', false),
-                configRepository.getBool('VRCX_progressPieFilter', true),
-                configRepository.getBool('VRCX_showConfirmationOnSwitchAvatar', false),
-                configRepository.getBool('VRCX_gameLogDisabled', false),
-                configRepository.getString('VRCX_avatarAutoCleanup', 'Off'),
-                configRepository.getString('VRCX_userGeneratedContentPath', ''),
-                configRepository.getBool('VRCX_autoDeleteOldPrints', false),
-                configRepository.getFloat('VRCX_notificationOpacity', 100),
-                configRepository.getBool('VRCX_saveInstanceEmoji', false),
-                configRepository.getBool('VRCX_vrcRegistryAutoBackup', true),
-                configRepository.getBool('VRCX_vrcRegistryAskRestore', true),
-                configRepository.getString('VRCX_SentryEnabled', '')
-            ]);
 
-            if (!bioLanguageConfig || !languageCodes.includes(bioLanguageConfig)) {
-                bioLanguage.value = 'en';
-            } else {
-                bioLanguage.value = bioLanguageConfig;
+        enablePrimaryPassword.value = enablePrimaryPasswordConfig;
+        relaunchVRChatAfterCrash.value = relaunchVRChatAfterCrashConfig;
+        vrcQuitFix.value = vrcQuitFixConfig;
+        autoSweepVRChatCache.value = autoSweepVRChatCacheConfig;
+        selfInviteOverride.value = selfInviteOverrideConfig;
+        webSocketAutoConnectEnabled.value = webSocketAutoConnectEnabledConfig;
+        saveInstancePrints.value = saveInstancePrintsConfig;
+        cropInstancePrints.value = cropInstancePrintsConfig;
+        saveInstanceStickers.value = saveInstanceStickersConfig;
+        avatarRemoteDatabase.value = avatarRemoteDatabaseConfig;
+        enableAppLauncher.value = enableAppLauncherConfig;
+        enableAppLauncherAutoClose.value = enableAppLauncherAutoCloseConfig;
+        enableAppLauncherRunProcessOnce.value = enableAppLauncherRunProcessOnceConfig;
+        screenshotHelper.value = screenshotHelperConfig;
+        screenshotHelperModifyFilename.value = screenshotHelperModifyFilenameConfig;
+        screenshotHelperCopyToClipboard.value = screenshotHelperCopyToClipboardConfig;
+        youTubeApi.value = youTubeApiConfig;
+        youTubeApiKey.value = youTubeApiKeyConfig;
+        translationApi.value = translationApiConfig;
+        translationApiKey.value = translationApiKeyConfig;
+        translationApiType.value = translationApiTypeConfig;
+        translationApiEndpoint.value = translationApiEndpointConfig;
+        translationApiModel.value = translationApiModelConfig;
+        translationApiPrompt.value = translationApiPromptConfig;
+        progressPie.value = progressPieConfig;
+        progressPieFilter.value = progressPieFilterConfig;
+        showConfirmationOnSwitchAvatar.value = showConfirmationOnSwitchAvatarConfig;
+        gameLogDisabled.value = gameLogDisabledConfig;
+        avatarAutoCleanup.value = avatarAutoCleanupConfig;
+        ugcFolderPath.value = ugcFolderPathConfig;
+        autoDeleteOldPrints.value = autoDeleteOldPrintsConfig;
+        notificationOpacity.value = notificationOpacityConfig;
+        saveInstanceEmoji.value = saveInstanceEmojiConfig;
+        vrcRegistryAutoBackup.value = !BROWSER && vrcRegistryAutoBackupConfig;
+        vrcRegistryAskRestore.value = !BROWSER && vrcRegistryAskRestoreConfig;
+        sentryErrorReporting.value = sentryErrorReportingConfig === 'true';
+
+        handleSetAppLauncherSettings();
+
+        setTimeout(() => {
+            if (VRCXUpdaterStore.branch === 'Nightly' && sentryErrorReportingConfig === '') {
+                checkSentryConsent();
             }
-
-            enablePrimaryPassword.value = enablePrimaryPasswordConfig;
-            relaunchVRChatAfterCrash.value = relaunchVRChatAfterCrashConfig;
-            vrcQuitFix.value = vrcQuitFixConfig;
-            autoSweepVRChatCache.value = autoSweepVRChatCacheConfig;
-            selfInviteOverride.value = selfInviteOverrideConfig;
-            webSocketAutoConnectEnabled.value = webSocketAutoConnectEnabledConfig;
-            saveInstancePrints.value = saveInstancePrintsConfig;
-            cropInstancePrints.value = cropInstancePrintsConfig;
-            saveInstanceStickers.value = saveInstanceStickersConfig;
-            avatarRemoteDatabase.value = avatarRemoteDatabaseConfig;
-            enableAppLauncher.value = enableAppLauncherConfig;
-            enableAppLauncherAutoClose.value = enableAppLauncherAutoCloseConfig;
-            enableAppLauncherRunProcessOnce.value = enableAppLauncherRunProcessOnceConfig;
-            screenshotHelper.value = screenshotHelperConfig;
-            screenshotHelperModifyFilename.value = screenshotHelperModifyFilenameConfig;
-            screenshotHelperCopyToClipboard.value = screenshotHelperCopyToClipboardConfig;
-            youTubeApi.value = youTubeApiConfig;
-            youTubeApiKey.value = youTubeApiKeyConfig;
-            translationApi.value = translationApiConfig;
-            translationApiKey.value = translationApiKeyConfig;
-            translationApiType.value = translationApiTypeConfig;
-            translationApiEndpoint.value = translationApiEndpointConfig;
-            translationApiModel.value = translationApiModelConfig;
-            translationApiPrompt.value = translationApiPromptConfig;
-            progressPie.value = progressPieConfig;
-            progressPieFilter.value = progressPieFilterConfig;
-            showConfirmationOnSwitchAvatar.value = showConfirmationOnSwitchAvatarConfig;
-            gameLogDisabled.value = gameLogDisabledConfig;
-            avatarAutoCleanup.value = avatarAutoCleanupConfig;
-            ugcFolderPath.value = ugcFolderPathConfig;
-            autoDeleteOldPrints.value = autoDeleteOldPrintsConfig;
-            notificationOpacity.value = notificationOpacityConfig;
-            saveInstanceEmoji.value = saveInstanceEmojiConfig;
-            vrcRegistryAutoBackup.value = !BROWSER && vrcRegistryAutoBackupConfig;
-            vrcRegistryAskRestore.value = !BROWSER && vrcRegistryAskRestoreConfig;
-            sentryErrorReporting.value = sentryErrorReportingConfig === 'true';
-
-            handleSetAppLauncherSettings();
-
-            setTimeout(() => {
-                if (VRCXUpdaterStore.branch === 'Nightly' && sentryErrorReportingConfig === '') {
-                    checkSentryConsent();
-                }
-            }, 2000);
-        })();
-
-        return initAdvancedSettingsPromise;
+        }, 2000);
     }
 
     initAdvancedSettings();

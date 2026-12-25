@@ -14,96 +14,10 @@
                 }}</Button>
             </SettingsItem>
 
-            <SettingsItem
-                :label="t('view.settings.notifications.notifications.notification_alarm')"
-                :description="t('view.settings.notifications.notifications.notification_alarm_description')">
-                <Button size="sm" variant="outline" @click="showAlarmFeedFiltersDialog">{{
-                    t('view.settings.notifications.notifications.notification_alarm')
-                }}</Button>
-            </SettingsItem>
-
-            <SettingsItem
-                :label="t('view.settings.notifications.notifications.notification_alarm_sound')"
-                :description="
-                    notificationAlarmSound.split(/[\\/]/).pop() ||
-                    t('view.settings.notifications.notifications.notification_alarm_sound_default')
-                ">
-                <Button size="sm" variant="outline" @click="browseNotificationAlarmSound">{{
-                    t('view.settings.notifications.notifications.notification_alarm_sound_browse')
-                }}</Button>
-                <Button
-                    v-if="notificationAlarmSound"
-                    size="sm"
-                    variant="outline"
-                    @click="clearNotificationAlarmSound"
-                    >{{ t('view.settings.notifications.notifications.notification_alarm_sound_reset') }}</Button
-                >
-                <Button v-if="isNotificationAlarmPlaying" size="sm" variant="outline" @click="stopNotificationAlarm"
-                    ><Square />{{
-                        t('view.settings.notifications.notifications.notification_alarm_sound_stop')
-                    }}</Button
-                >
-                <Button v-else size="sm" variant="outline" @click="playNotificationAlarm"
-                    ><Play />{{
-                        t('view.settings.notifications.notifications.notification_alarm_sound_preview')
-                    }}</Button
-                >
-            </SettingsItem>
-
-            <SettingsItem :label="t('view.settings.notifications.notifications.notification_alarm_volume')">
-                <div class="w-75 max-w-full pt-1">
-                    <Slider v-model="notificationAlarmVolumeValue" :min="0" :max="100" />
-                </div>
-            </SettingsItem>
-
             <SettingsItem :label="t('view.settings.notifications.notifications.test_notification')">
                 <Button size="sm" variant="outline" @click="testNotification"
                     ><Play />{{ t('view.settings.notifications.notifications.test_notification') }}</Button
                 >
-            </SettingsItem>
-        </SettingsGroup>
-
-        <SettingsGroup :title="t('view.settings.notifications.notifications.inventory_notifications.header')">
-            <SettingsItem
-                :label="
-                    t(
-                        'view.settings.notifications.notifications.inventory_notifications.inventory_bundle_notifications'
-                    )
-                "
-                :description="
-                    t(
-                        'view.settings.notifications.notifications.inventory_notifications.inventory_bundle_notifications_description'
-                    )
-                "
-                toggle>
-                <Switch
-                    :model-value="inventoryBundleNotifications"
-                    :ariaLabel="
-                        t(
-                            'view.settings.notifications.notifications.inventory_notifications.inventory_bundle_notifications'
-                        )
-                    "
-                    @update:modelValue="setInventoryBundleNotifications" />
-            </SettingsItem>
-
-            <SettingsItem
-                :label="
-                    t('view.settings.notifications.notifications.inventory_notifications.free_store_item_notifications')
-                "
-                :description="
-                    t(
-                        'view.settings.notifications.notifications.inventory_notifications.free_store_item_notifications_description'
-                    )
-                "
-                toggle>
-                <Switch
-                    :model-value="freeStoreItemNotifications"
-                    :ariaLabel="
-                        t(
-                            'view.settings.notifications.notifications.inventory_notifications.free_store_item_notifications'
-                        )
-                    "
-                    @update:modelValue="setFreeStoreItemNotifications" />
             </SettingsItem>
         </SettingsGroup>
 
@@ -152,6 +66,60 @@
                         )
                     "
                     @update:modelValue="setAfkDesktopToast" />
+            </SettingsItem>
+        </SettingsGroup>
+
+        <SettingsGroup :title="t('view.settings.notifications.notifications.notification_alarm')">
+            <SettingsItem
+                :label="t('view.settings.notifications.notifications.notification_alarm')"
+                :description="t('view.settings.notifications.notifications.notification_alarm_description')">
+                <Button size="sm" variant="outline" @click="showAlarmFeedFiltersDialog">{{
+                    t('view.settings.notifications.notifications.notification_alarm')
+                }}</Button>
+            </SettingsItem>
+
+            <SettingsItem
+                :label="t('view.settings.notifications.notifications.notification_alarm_sound')"
+                :description="
+                    notificationAlarmSound.split(/[\\/]/).pop() ||
+                    t('view.settings.notifications.notifications.notification_alarm_sound_default')
+                ">
+                <Button size="sm" variant="outline" @click="browseNotificationAlarmSound">{{
+                    t('view.settings.notifications.notifications.notification_alarm_sound_browse')
+                }}</Button>
+                <Button
+                    v-if="notificationAlarmSound"
+                    size="sm"
+                    variant="outline"
+                    @click="clearNotificationAlarmSound"
+                    >{{ t('view.settings.notifications.notifications.notification_alarm_sound_reset') }}</Button
+                >
+                <Button v-if="isNotificationAlarmPlaying" size="sm" variant="outline" @click="stopNotificationAlarm"
+                    ><Square />{{
+                        t('view.settings.notifications.notifications.notification_alarm_sound_stop')
+                    }}</Button
+                >
+                <Button v-else size="sm" variant="outline" @click="playNotificationAlarm()"
+                    ><Play />{{
+                        t('view.settings.notifications.notifications.notification_alarm_sound_preview')
+                    }}</Button
+                >
+            </SettingsItem>
+
+            <SettingsItem :label="t('view.settings.notifications.notifications.notification_alarm_volume')">
+                <div class="w-75 max-w-full pt-1">
+                    <Slider v-model="notificationAlarmVolumeValue" :min="0" :max="100" />
+                </div>
+            </SettingsItem>
+
+            <SettingsItem
+                :label="t('view.settings.notifications.notifications.notification_alarm_repeat')"
+                :description="t('view.settings.notifications.notifications.notification_alarm_repeat_description')"
+                toggle>
+                <Switch
+                    :model-value="notificationAlarmRepeat"
+                    :ariaLabel="t('view.settings.notifications.notifications.notification_alarm_repeat')"
+                    @update:modelValue="setNotificationAlarmRepeat" />
             </SettingsItem>
         </SettingsGroup>
 
@@ -231,6 +199,50 @@
             </div>
         </SettingsGroup>
 
+        <SettingsGroup :title="t('view.settings.notifications.notifications.inventory_notifications.header')">
+            <SettingsItem
+                :label="
+                    t(
+                        'view.settings.notifications.notifications.inventory_notifications.inventory_bundle_notifications'
+                    )
+                "
+                :description="
+                    t(
+                        'view.settings.notifications.notifications.inventory_notifications.inventory_bundle_notifications_description'
+                    )
+                "
+                toggle>
+                <Switch
+                    :model-value="inventoryBundleNotifications"
+                    :ariaLabel="
+                        t(
+                            'view.settings.notifications.notifications.inventory_notifications.inventory_bundle_notifications'
+                        )
+                    "
+                    @update:modelValue="setInventoryBundleNotifications" />
+            </SettingsItem>
+
+            <SettingsItem
+                :label="
+                    t('view.settings.notifications.notifications.inventory_notifications.free_store_item_notifications')
+                "
+                :description="
+                    t(
+                        'view.settings.notifications.notifications.inventory_notifications.free_store_item_notifications_description'
+                    )
+                "
+                toggle>
+                <Switch
+                    :model-value="freeStoreItemNotifications"
+                    :ariaLabel="
+                        t(
+                            'view.settings.notifications.notifications.inventory_notifications.free_store_item_notifications'
+                        )
+                    "
+                    @update:modelValue="setFreeStoreItemNotifications" />
+            </SettingsItem>
+        </SettingsGroup>
+
         <FeedFiltersDialog v-model:feedFiltersDialogMode="feedFiltersDialogMode" />
     </div>
 </template>
@@ -261,6 +273,7 @@
         afkDesktopToast,
         notificationAlarmSound,
         notificationAlarmVolume,
+        notificationAlarmRepeat,
         isNotificationAlarmPlaying,
         notificationTTS,
         notificationTTSNickName,
@@ -279,6 +292,7 @@
         playNotificationAlarm,
         stopNotificationAlarm,
         setNotificationAlarmVolume,
+        setNotificationAlarmRepeat,
         setNotificationTTSNickName,
         setInventoryBundleNotifications,
         setFreeStoreItemNotifications,

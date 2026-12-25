@@ -204,6 +204,24 @@ namespace VRCX
             return clipboard;
         }
 
+        public void SetClipboardText(string text)
+        {
+            MainForm.Instance.Invoke(new Action(() => Clipboard.SetDataObject(text, true, 5, 50)));
+        }
+
+        public void SetClipboardImage(string base64)
+        {
+            using var stream = new MemoryStream(Convert.FromBase64String(base64));
+            using var image = Image.FromStream(stream, false, true);
+            using var bitmap = new Bitmap(image);
+            MainForm.Instance.Invoke(new Action(() =>
+            {
+                var data = new DataObject();
+                data.SetImage(bitmap);
+                Clipboard.SetDataObject(data, true, 5, 50);
+            }));
+        }
+
         public override void SetStartup(bool enabled)
         {
             try

@@ -379,6 +379,7 @@
                 v-model:is-set-world-tags-dialog-visible="isSetWorldTagsDialogVisible"
                 :old-tags="worldDialog.ref?.tags"
                 :old-disabled-prop-abilities="worldDialog.ref?.disabledPropAbilities"
+                :old-ai-disclosure="worldDialog.ref?.aiDisclosure"
                 :world-id="worldDialog.id"
                 :is-world-dialog-visible="worldDialog.visible" />
             <NewInstanceDialog
@@ -475,9 +476,8 @@
     import WorldAllowedDomainsDialog from './WorldAllowedDomainsDialog.vue';
 
     const { currentUser, userDialog } = storeToRefs(useUserStore());
-    const worldStore = useWorldStore();
-    const { worldDialog } = storeToRefs(worldStore);
-    const { cachedWorlds } = worldStore;
+    const { worldDialog } = storeToRefs(useWorldStore());
+    const { cachedWorlds } = useWorldStore();
     const { lastLocation } = storeToRefs(useLocationStore());
     const { canOpenInstanceInGame } = useInviteStore();
     const { showFavoriteDialog } = useFavoriteStore();

@@ -121,9 +121,7 @@
                                         {{ t('side_panel.settings.advanced') }}
                                         <ChevronDown
                                             class="size-3.5 transition-transform duration-200"
-                                            :class="{
-                                                'rotate-180': isAdvancedOpen
-                                            }" />
+                                            :class="{ 'rotate-180': isAdvancedOpen }" />
                                     </button>
                                 </CollapsibleTrigger>
                                 <CollapsibleContent>
@@ -328,8 +326,6 @@
 </template>
 
 <script setup>
-    import { computed, ref } from 'vue';
-    import { useMagicKeys, whenever } from '@vueuse/core';
     import {
         Select,
         SelectContent,
@@ -344,6 +340,8 @@
     import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from '@/components/ui/context-menu';
     import { Field, FieldContent, FieldLabel } from '@/components/ui/field';
     import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+    import { computed, ref } from 'vue';
+    import { useMagicKeys, whenever } from '@vueuse/core';
     import { Button } from '@/components/ui/button';
     import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
     import { Kbd } from '@/components/ui/kbd';
@@ -364,6 +362,7 @@
     import { runRefreshFriendsListFlow } from '../../coordinators/friendSyncCoordinator';
     import { normalizeFavoriteGroupsChange, resolveFavoriteGroups } from './sidebarSettingsUtils';
     import { useQuickSearchStore } from '../../stores/quickSearch';
+
     import FriendsSidebar from './components/FriendsSidebar.vue';
     import QuickSearchDialog from '../../components/QuickSearchDialog.vue';
     import FavoriteFriendGroupOrderDialog from './components/FavoriteFriendGroupOrderDialog.vue';
@@ -451,34 +450,13 @@
     const isAdvancedOpen = ref(false);
 
     const sortOptions = computed(() => [
-        {
-            value: 'Sort Alphabetically',
-            label: t('view.settings.appearance.side_panel.sorting.alphabetical')
-        },
-        {
-            value: 'Sort by Status',
-            label: t('view.settings.appearance.side_panel.sorting.status')
-        },
-        {
-            value: 'Sort Private to Bottom',
-            label: t('view.settings.appearance.side_panel.sorting.private_to_bottom')
-        },
-        {
-            value: 'Sort by Last Active',
-            label: t('view.settings.appearance.side_panel.sorting.last_active')
-        },
-        {
-            value: 'Sort by Last Seen',
-            label: t('view.settings.appearance.side_panel.sorting.last_seen')
-        },
-        {
-            value: 'Sort by Time in Instance',
-            label: t('view.settings.appearance.side_panel.sorting.time_in_instance')
-        },
-        {
-            value: 'Sort by Location',
-            label: t('view.settings.appearance.side_panel.sorting.location')
-        }
+        { value: 'Sort Alphabetically', label: t('view.settings.appearance.side_panel.sorting.alphabetical') },
+        { value: 'Sort by Status', label: t('view.settings.appearance.side_panel.sorting.status') },
+        { value: 'Sort Private to Bottom', label: t('view.settings.appearance.side_panel.sorting.private_to_bottom') },
+        { value: 'Sort by Last Active', label: t('view.settings.appearance.side_panel.sorting.last_active') },
+        { value: 'Sort by Last Seen', label: t('view.settings.appearance.side_panel.sorting.last_seen') },
+        { value: 'Sort by Time in Instance', label: t('view.settings.appearance.side_panel.sorting.time_in_instance') },
+        { value: 'Sort by Location', label: t('view.settings.appearance.side_panel.sorting.location') }
     ]);
 
     const sidebarTabs = computed(() => [
