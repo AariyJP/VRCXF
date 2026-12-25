@@ -29,11 +29,10 @@
                         class="friend-card__name relative font-semibold leading-[1.3] overflow-hidden text-ellipsis whitespace-nowrap"
                         :style="{ color: friend.ref?.$userColour }"
                         :title="friend.name">
-                        <Crown v-if="friend.isOwner" class="inline-block text-muted-foreground" />
                         {{ friend.name }}
                     </div>
                     <div
-                        v-if="epoch && !friend.isOwner"
+                        v-if="epoch"
                         class="friend-card__elapsed flex items-center overflow-hidden whitespace-nowrap text-muted-foreground">
                         <Spinner
                             v-if="isFriendTraveling"
@@ -73,14 +72,13 @@
 
 <script setup>
     import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-    import { Clock, Crown, Pencil, User } from 'lucide-vue-next';
+    import { Clock, Pencil, User } from 'lucide-vue-next';
     import IconFrame from '@/components/IconFrame.vue';
     import ProfileEffect from '@/components/ProfileEffect.vue';
     import { Card } from '@/components/ui/card';
     import { Spinner } from '@/components/ui/spinner';
     import { computed } from 'vue';
 
-    import { statusClass } from '../../../shared/utils';
     import { useUserDisplay } from '../../../composables/useUserDisplay';
 
     import Location from '../../../components/Location.vue';
@@ -137,19 +135,6 @@
 
     const statusDotClass = computed(() => {
         let status = userStatusClass(props.friend.ref, props.friend.pendingOffline);
-
-        if (!status) {
-            status = {};
-        }
-
-        if (
-            props.friend.isOwner &&
-            !props.friend.isFriendOwner &&
-            (status.offline || !Object.keys(status).length) &&
-            props.friend.status
-        ) {
-            status = statusClass(props.friend.status);
-        }
 
         if (!status) {
             status = {};
