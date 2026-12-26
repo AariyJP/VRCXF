@@ -135,6 +135,16 @@
                                             :location-object="getRowLocationObject(row)"
                                             :display-name="getRowInstance(row)?.displayName"
                                             :current-user-id="userStore.currentUser.id" />
+                                        <InstanceCreator
+                                            v-if="getRowOwnerId(row).startsWith('usr_')"
+                                            :user-id="getRowOwnerId(row)"
+                                            :user="
+                                                userStore.cachedUsers.get(getRowOwnerId(row)) ||
+                                                friendStore.friends.get(getRowOwnerId(row))?.ref
+                                            " />
+                                        <InstanceGroup
+                                            v-else-if="getRowOwnerId(row).startsWith('grp_')"
+                                            :group-id="getRowOwnerId(row)" />
                                     </template>
                                     <InstanceInfo
                                         :key="getRowInstance(row)?.$fetchedAt"
@@ -224,6 +234,8 @@
 
     import InstanceActionBar from '@/components/InstanceActionBar.vue';
     import InstanceCategory from '@/components/InstanceCategory.vue';
+    import InstanceCreator from '@/components/InstanceCreator.vue';
+    import InstanceGroup from '@/components/InstanceGroup.vue';
     import InstanceInfo from '@/components/InstanceInfo.vue';
     import InstanceName from '@/components/InstanceName.vue';
     import FriendLocationCard from './components/FriendsLocationsCard.vue';
@@ -394,82 +406,13 @@
         });
     };
 
-    const fetchedOwners = new Set();
-    const resolveInstanceOwnerOptionally = (instanceId) => {
-        if (!instanceId || instanceId === 'private') return null;
-
-        const L = parseLocation(instanceId);
-        let ownerId = L.userId;
-
-        const cachedInstance = instanceStore.cachedInstances.get(instanceId);
-        if (!ownerId && cachedInstance?.ownerId) {
-            ownerId = cachedInstance.ownerId;
-        }
-
-        if (!ownerId && L.groupId) {
-            ownerId = L.groupId;
-        }
-
-        if (ownerId && ownerId.startsWith('usr_')) {
-            const friend = friendStore.friends.get(ownerId);
-            if (friend) {
-                return {
-                    ...friend,
-                    isOwner: true,
-                    isFriendOwner: true
-                };
-            }
-
-            const u = userStore.cachedUsers.get(ownerId);
-            if (u) {
-                return {
-                    id: ownerId,
-                    name: u.displayName || ownerId,
-                    status: u.status,
-                    ref: { ...u },
-                    isOwner: true,
-                    isFriendOwner: false
-                };
-            } else {
-                if (!fetchedOwners.has(ownerId)) {
-                    fetchedOwners.add(ownerId);
-                    userRequest.getUser({ userId: ownerId }).catch(() => {});
-                }
-                return {
-                    id: ownerId,
-                    name: ownerId,
-                    ref: { id: ownerId, statusDescription: 'Instance Owner' },
-                    isOwner: true,
-                    isFriendOwner: false
-                };
-            }
-        }
-
-        return null;
-    };
-
     const buildInstanceCardItems = (group, displayInstanceInfo) => {
-        const items = [];
-        const ownerFriend = resolveInstanceOwnerOptionally(group.instanceId);
-
-        if (ownerFriend) {
-            items.push({
-                key: `owner:${group.instanceId}`,
-                friend: ownerFriend,
-                displayInstanceInfo
-            });
-        }
-
         const friends = Array.isArray(group.friends) ? group.friends : [];
-        for (const friend of friends) {
-            items.push({
-                key: `f:${friend?.id ?? friend?.userId ?? friend?.displayName ?? Math.random()}`,
-                friend,
-                displayInstanceInfo
-            });
-        }
-
-        return items;
+        return friends.map((friend) => ({
+            key: `f:${getFriendIdentity(friend)}`,
+            friend,
+            displayInstanceInfo
+        }));
     };
 
     const sameInstanceGroups = computed(() => {
@@ -981,6 +924,28 @@
         }
         return instanceStore.cachedInstances.get(row.instanceId) || null;
     };
+    const getRowOwnerId = (row) => {
+        const location = getRowLocationObject(row);
+        return location?.userId || getRowInstance(row)?.ownerId || location?.groupId || '';
+    };
+    const fetchedOwners = new Set();
+    watch(
+        () => virtualRows.value.filter((row) => row.type === 'header').map(getRowOwnerId),
+        (ownerIds) => {
+            for (const ownerId of ownerIds) {
+                if (
+                    ownerId.startsWith('usr_') &&
+                    !userStore.cachedUsers.has(ownerId) &&
+                    !friendStore.friends.get(ownerId)?.ref &&
+                    !fetchedOwners.has(ownerId)
+                ) {
+                    fetchedOwners.add(ownerId);
+                    userRequest.getUser({ userId: ownerId }).catch(() => {});
+                }
+            }
+        },
+        { immediate: true }
+    );
     const getRowWorldName = (row) => {
         const worldName = getRowInstance(row)?.world?.name;
         if (worldName) {
